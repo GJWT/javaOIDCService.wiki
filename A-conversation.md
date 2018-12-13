@@ -18,20 +18,20 @@ Running the method getRequestParameters will return the information necessary to
 
     'https://example.com/.well-known/webfinger?resource=acct%3Afoobar%40example.com&rel=http%3A%2F%2Fopenid.net%2Fspecs%2Fconnect%2F1.0%2Fissuer'
 
-as you can see the get_request_parameters constructed a URL that can be used to get the wanted information.
+as you can see the getRequestParameters constructed a URL that can be used to get the wanted information.
 Doing HTTP GET on this URL will return a JSON document that looks like this:
 
     {
-    "subject": "acct:foobar@example.com",
-    "links": [{"rel": "http://openid.net/specs/connect/1.0/issuer",
-               "href": "https://example.com"}],
-    "expires": "2018-02-04T11:08:41Z"}
+      "subject": "acct:foobar@example.com",
+      "links": [{"rel": "http://openid.net/specs/connect/1.0/issuer",
+                 "href": "https://example.com"}],
+      "expires": "2018-02-04T11:08:41Z"
+    }
 
-To parse and use it I can run another method provide by the service instance:
+To parse it (set to variable named response) and use it I can run another method provide by the service instance:
 
-    HttpEntity entity = response.getEntity(); 
-    Message message = service.parseResponse(EntityUtils.toString(entity), null);
-    webfinger.updateServiceContext(message, stateKey);
+    Message message = service.parseResponse(EntityUtils.toString(response.getEntity()), null);
+    webfinger.updateServiceContext(message, null);
 
 It’s assumed that message contains the JSON document mentioned above. parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
 
