@@ -3,8 +3,9 @@ This section will walk you through what might happen when a user wants to use OI
 We start from knowing absolutely nothing, having to use WebFinger to find the OP. Then follows dynamic provider info discovery and client registration before the user can be brought in and do the authentication/authorization bit. And lastly the RP will ask for an access token and after that information about the user.
 
 # Initial setup
-TODO: Howto sensibly initialize:
-serviceContext, serviceConfig
+TODO: Howto sensibly initialize in example:
+serviceContext, serviceConfig,
+TODO: Also initialize stateDB in setup example
 
 # Webfinger
 We will use WebFinger (RFC7033) to find out where we can learn more about the OP. What we have to start with is an user identifier provided by the user. The identifier we got was: foobar@example.com. With this information we can do:
