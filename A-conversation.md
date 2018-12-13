@@ -28,16 +28,16 @@ Doing HTTP GET on this URL will return a JSON document that looks like this:
 To parse and use it I can run another method provide by the service instance:
 
     HttpEntity entity = response.getEntity() 
-    Message message = service.parseResponse(EntityUtils.toString(entity), stateKey);
+    Message message = service.parseResponse(EntityUtils.toString(entity), null);
     webfinger.updateServiceContext(message, stateKey);
 
 It’s assumed that message contains the JSON document mentioned above. parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
 
-    webfinger.updateServiceContext(message, stateKey);
+    webfinger.updateServiceContext(message, null);
 
-The result of this is that the information in service_context will change. We now have this:
+The result of this is that the information in opConfiguration.getServiceContext() will change. We now have this:
 
-service_context.issuer: "https://example.com"
+opConfiguration.getServiceContext().getIssuer(): "https://example.com"
 
 And that is all we need to fetch the provider info
 
