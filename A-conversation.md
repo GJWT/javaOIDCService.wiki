@@ -150,6 +150,13 @@ Quite a lot of information as you can see. We feed this information into parseRe
     Message message = discovery.parseResponse(EntityUtils.toString(response.getEntity()), null);
     discovery.updateServiceContext(message, null);
 
+response.getEntity() contains the JSON document from the HTTP response. parseResponse will parse and verify the response. One such verification is to check that the value provided as issuer is the same as the URL used to fetch the information without the ‘.well-known’ part. In our case the exact value that the webfinger query produced.
+
+As with the webfinger service updateServiceContext adds things to serviceContext. So we now have for example:
+
+serviceContext.getProviderConfigurationResponse().getClaims().get('issuer'): https://example.com
+serviceContext.getProviderConfigurationResponse().getClaims().get('authorization_endpoint'): https://example.com/authorization
+
 # Client registration
 
 # Authorization
