@@ -45,6 +45,104 @@ serviceContext.getIssuer(): "https://example.com"
 And that is all we need to fetch the provider info.
 
 # Provider info discovery
+We use the same process as with webfinger but with another service instance:
+
+    Service webfinger = new ProviderInfoDiscovery(serviceContext, null, serviceConfig);
+    HttpArguments httpArguments =  webfinger.getRequestParameters(null);
+
+httpArguments.getUrl() will now contain
+
+    'https://example.com/.well-known/openid-configuration'
+
+And this is the first example of magic that you will see.
+
+getRequestParameters knows how to contruct the OpenID Connect providers discovery URL from information stored in the serviceContext instance. Now, you could have done this without webfinger by setting issuer value with method serviceContext.setIssuer(issuerValue) by yourself.
+
+Doing HTTP GET on the provided URL should get us the provider info. We get a JSON document that looks something like this:
+
+    {
+"version": "3.0",
+"token_endpoint_auth_methods_supported": [
+    "client_secret_post", "client_secret_basic",
+    "client_secret_jwt", "private_key_jwt"],
+"claims_parameter_supported": True,
+"request_parameter_supported": True,
+"request_uri_parameter_supported": True,
+"require_request_uri_registration": True,
+"grant_types_supported": ["authorization_code",
+                          "implicit",
+                          "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                          "refresh_token"],
+"response_types_supported": ["code", "id_token",
+                             "id_token token",
+                             "code id_token",
+                             "code token",
+                             "code id_token token"],
+"response_modes_supported": ["query", "fragment",
+                             "form_post"],
+"subject_types_supported": ["public", "pairwise"],
+"claim_types_supported": ["normal", "aggregated",
+                          "distributed"],
+"claims_supported": ["birthdate", "address",
+                     "nickname", "picture", "website",
+                     "email", "gender", "sub",
+                     "phone_number_verified",
+                     "given_name", "profile",
+                     "phone_number", "updated_at",
+                     "middle_name", "name", "locale",
+                     "email_verified",
+                     "preferred_username", "zoneinfo",
+                     "family_name"],
+"scopes_supported": ["openid", "profile", "email",
+                     "address", "phone",
+                     "offline_access", "openid"],
+"userinfo_signing_alg_values_supported": [
+    "RS256", "RS384", "RS512",
+    "ES256", "ES384", "ES512",
+    "HS256", "HS384", "HS512",
+    "PS256", "PS384", "PS512", "none"],
+"id_token_signing_alg_values_supported": [
+    "RS256", "RS384", "RS512",
+    "ES256", "ES384", "ES512",
+    "HS256", "HS384", "HS512",
+    "PS256", "PS384", "PS512", "none"],
+"request_object_signing_alg_values_supported": [
+    "RS256", "RS384", "RS512", "ES256", "ES384",
+    "ES512", "HS256", "HS384", "HS512", "PS256",
+    "PS384", "PS512", "none"],
+"token_endpoint_auth_signing_alg_values_supported": [
+    "RS256", "RS384", "RS512", "ES256", "ES384",
+    "ES512", "HS256", "HS384", "HS512", "PS256",
+    "PS384", "PS512"],
+"userinfo_encryption_alg_values_supported": [
+    "RSA1_5", "RSA-OAEP", "RSA-OAEP-256",
+    "A128KW", "A192KW", "A256KW",
+    "ECDH-ES", "ECDH-ES+A128KW", "ECDH-ES+A192KW", "ECDH-ES+A256KW"],
+"id_token_encryption_alg_values_supported": [
+    "RSA1_5", "RSA-OAEP", "RSA-OAEP-256",
+    "A128KW", "A192KW", "A256KW",
+    "ECDH-ES", "ECDH-ES+A128KW", "ECDH-ES+A192KW", "ECDH-ES+A256KW"],
+"request_object_encryption_alg_values_supported": [
+    "RSA1_5", "RSA-OAEP", "RSA-OAEP-256", "A128KW",
+    "A192KW", "A256KW", "ECDH-ES", "ECDH-ES+A128KW",
+    "ECDH-ES+A192KW", "ECDH-ES+A256KW"],
+"userinfo_encryption_enc_values_supported": [
+    "A128CBC-HS256", "A192CBC-HS384", "A256CBC-HS512",
+    "A128GCM", "A192GCM", "A256GCM"],
+"id_token_encryption_enc_values_supported": [
+    "A128CBC-HS256", "A192CBC-HS384", "A256CBC-HS512",
+    "A128GCM", "A192GCM", "A256GCM"],
+"request_object_encryption_enc_values_supported": [
+    "A128CBC-HS256", "A192CBC-HS384", "A256CBC-HS512",
+    "A128GCM", "A192GCM", "A256GCM"],
+"acr_values_supported": ["PASSWORD"],
+"issuer": "https://example.com",
+"jwks_uri": "https://example.com/static/jwks_tE2iLbOAqXhe8bqh.json",
+"authorization_endpoint": "https://example.com/authorization",
+"token_endpoint": "https://example.com/token",
+"userinfo_endpoint": "https://example.com/userinfo",
+"registration_endpoint": "https://example.com/registration",
+"end_session_endpoint": "https://example.com/end_session"}
 
 # Client registration
 
