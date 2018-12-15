@@ -4,7 +4,7 @@ We start from knowing absolutely nothing, having to use WebFinger to find the OP
 
 # Initial setup
 TODO: Howto sensibly initialize in example:
-serviceContext, serviceConfig,
+serviceContext, serviceConfig (Note, in examples serviceConfig is just like by magic the correct one),
 TODO: Also initialize stateDB in setup example
 
 # Webfinger
@@ -31,7 +31,7 @@ Doing HTTP GET on this URL will return a JSON document that looks like this:
 
 To parse it (set to variable named response) and use it I can run another method provide by the service instance:
 
-    Message message = service.parseResponse(EntityUtils.toString(response.getEntity()), null);
+    Message message = webfinger.parseResponse(EntityUtils.toString(response.getEntity()), null);
     webfinger.updateServiceContext(message, null);
 
 It’s assumed that message contains the JSON document mentioned above. parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
@@ -47,8 +47,8 @@ And that is all we need to fetch the provider info.
 # Provider info discovery
 We use the same process as with webfinger but with another service instance:
 
-    Service webfinger = new ProviderInfoDiscovery(serviceContext, null, serviceConfig);
-    HttpArguments httpArguments =  webfinger.getRequestParameters(null);
+    Service discovery = new ProviderInfoDiscovery(serviceContext, null, serviceConfig);
+    HttpArguments httpArguments =  discovery.getRequestParameters(null);
 
 httpArguments.getUrl() will now contain
 
@@ -56,7 +56,7 @@ httpArguments.getUrl() will now contain
 
 And this is the first example of magic that you will see.
 
-getRequestParameters knows how to contruct the OpenID Connect providers discovery URL from information stored in the serviceContext instance. Now, you could have done this without webfinger by setting issuer value with method serviceContext.setIssuer(issuerValue) by yourself.
+getRequestParameters knows how to contruct the OpenID Connect providers discovery URL from information stored in the serviceContext instance. Now, you could have done this without webfinger by setting issuer value with method serviceContext.setIssuer("https://example.com") by yourself.
 
 Doing HTTP GET on the provided URL should get us the provider info. We get a JSON document that looks something like this:
 
@@ -144,6 +144,11 @@ Doing HTTP GET on the provided URL should get us the provider info. We get a JSO
     "registration_endpoint": "https://example.com/registration",
     "end_session_endpoint": "https://example.com/end_session"}
 
+
+Quite a lot of information as you can see. We feed this information into parseResponse and updateServiceContext and let them do their business:
+
+    Message message = discovery.parseResponse(EntityUtils.toString(response.getEntity()), null);
+    discovery.updateServiceContext(message, null);
 
 # Client registration
 
