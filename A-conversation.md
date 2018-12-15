@@ -154,8 +154,8 @@ response.getEntity() contains the JSON document from the HTTP response. parseRes
 
 As with the webfinger service updateServiceContext adds things to serviceContext. So we now have for example:
 
-serviceContext.getProviderConfigurationResponse().getClaims().get('issuer'): https://example.com
-serviceContext.getProviderConfigurationResponse().getClaims().get('authorization_endpoint'): https://example.com/authorization
+    serviceContext.getProviderConfigurationResponse().getClaims().get('issuer'): https://example.com
+    serviceContext.getProviderConfigurationResponse().getClaims().get('authorization_endpoint'): https://example.com/authorization
 
 # Client registration
 
