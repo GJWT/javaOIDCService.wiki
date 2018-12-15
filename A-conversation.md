@@ -13,7 +13,7 @@ We will use WebFinger (RFC7033) to find out where we can learn more about the OP
     Map<String, Object> requestParams = new HashMap<>();
     requestParams.put(Constants.WEBFINGER_RESOURCE, "foobar@example.com");
     Service webfinger = new Webfinger(serviceContext, serviceConfig);
-    HttpArguments httpArguments =  webfinger.getRequestParameters(requestArguments);
+    HttpArguments httpArguments =  webfinger.getRequestParameters(requestParams);
 
 Running the method getRequestParameters will return the information necessary to do a HTTP request. In this case the value of httpArguments.getUrl() will be:
 
