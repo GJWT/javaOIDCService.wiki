@@ -214,7 +214,8 @@ The information stored in serviceContext is mostly under serviceContext.getRegis
 By that we have finalized the dynamic discovery and registration now we can get down to doing the authentication/authorization bits.
 
 # Authorization
-In the following example I’m using code flow since that allows me to show more of what the oidcservice package can do.
+In the following example I’m using code flow since that allows me to show more of what the javaOIDCService
+ project can do.
 
 Like when I used the other services this one is no different except for stateDb is now needed:
 
@@ -231,7 +232,11 @@ And the source for all that information was:
 * response_type, scope and redirect_uri from the client configuration and
 * state and nonce are dynamically created by the service instance.
 
+When this service instance creates a request it will also create a session instance in stateDb keyed on the state value.
 
+I do HTTP GET on the provided URL and will eventually get redirected back to the RP with the response in the query part of the redirect URL. Below you have just the query component:
+
+    state=Oh3w3gKlvoM2ehFqlxI3HIK5&scope=openid&code=Z0FBQUFBQmFkdFFjUVpFWE81SHU5N1N4N01aQWJ1Y3Y1MWFfMTVXXzhEcll2a0lkd0Z2Qk9lOHYtTUZjRnRjUzhNc1FOdm9RMGJ5aXhNUUtYSkdldTItRnBFVFV5YkhIVE5Gbk1VY2x2YmRuQXhxTEFSV2d6Zi1IaHE3SklpdndGbzRHR2tfT0Rwck5RTW1TalRwRUg0SE5JSUJtSC1lZU5HTXRjdkZXWXUzT3VodF8tdFhtX2NURFNiRXVhX1pFTFk1SXZ6NWhvSEdyXzNQRXVfZU9uTS1GZnB1dnVkYmRZSkh4VDdPWENlQ240al9GSkdFa1I0Yz0%3D&iss=https%3A%2F%2Fexample.com&client_id=zls2qhN1jO6A
 
 # Access token
 
