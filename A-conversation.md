@@ -165,11 +165,11 @@ By now you should recognize the pattern:
 
 Now httpArguments contains 3 parts:
 
-    httpArguments.getUrl()
+* httpArguments.getUrl()
         The URL to which the HTTP request should be sent
-    httpArguments.getBody()
+* httpArguments.getBody()
         A JSON document that should go in the body of the HTTP request
-    httpArguments.getHeader():
+* httpArguments.getHeader():
         HTTP header to be used with the request
 
 and we got:
