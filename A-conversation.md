@@ -214,6 +214,16 @@ The information stored in serviceContext is mostly under serviceContext.getRegis
 By that we have finalized the dynamic discovery and registration now we can get down to doing the authentication/authorization bits.
 
 # Authorization
+In the following example I’m using code flow since that allows me to show more of what the oidcservice package can do.
+
+Like when I used the other services this one is no different except for stateDb is now needed:
+
+    Service authentication = new Authentication(serviceContext, stateDb, serviceConfig)
+    HttpArguments httpArguments =  authentication.getRequestParameters(null);
+
+httpArguments will only contain one piece of data and that is a URL:
+
+    httpArguments.getUrl(): https://example.com/authorization?state=Oh3w3gKlvoM2ehFqlxI3HIK5&nonce=UvudLKz287YByZdsY3AJoPAlEXQkJ0dK&response_type=code&client_id=zls2qhN1jO6A&scope=openid&redirect_uri=https%3A%2F%2Fexample.org%2Fauthz_cb
 
 # Access token
 
