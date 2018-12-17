@@ -183,7 +183,7 @@ and we got:
         }
     header: {'headers': {'Content-Type': 'application/json'}}
 
-The information in the body comes from the client configuration. If we use this information and does an HTTP POST to the provided URL we will receive a response like this:
+The information in the body comes from the client configuration. If we use this information and do HTTP POST to the provided URL we will receive a response like this:
 
     {
     "client_id": "zls2qhN1jO6A",
@@ -198,6 +198,20 @@ The information in the body comes from the client configuration. If we use this 
     "token_endpoint_auth_method": "client_secret_basic",
     "redirect_uris": ["https://example.com/authz_cb"]
     }
+
+Again a JSON document. This is the OP’s response to the RP’s registration request.
+
+We feed the response to parseResponse which will parse, verify and interpret the response and then we update the serviceContext. 
+
+    Message message = registration.parseResponse(EntityUtils.toString(response.getEntity()), null);
+    discovery.updateServiceContext(message, null);
+
+The information stored in serviceContext is mostly under serviceContext.getRegistrationResponse() but some, more important, will be stored at a directly reachable place:
+
+    serviceContext.getClientId(): zls2qhN1jO6A
+    serviceContext.getClientSecret(): c8434f28cf9375d9a7f3b50dcfdf6a20d6e702e310066874f794817f
+
+By that we have finalized the dynamic discovery and registration now we can get down to doing the authentication/authorization bits.
 
 # Authorization
 
