@@ -225,6 +225,14 @@ httpArguments will only contain one piece of data and that is a URL:
 
     httpArguments.getUrl(): https://example.com/authorization?state=Oh3w3gKlvoM2ehFqlxI3HIK5&nonce=UvudLKz287YByZdsY3AJoPAlEXQkJ0dK&response_type=code&client_id=zls2qhN1jO6A&scope=openid&redirect_uri=https%3A%2F%2Fexample.org%2Fauthz_cb
 
+And the source for all that information was:
+* The authorization endpoint comes from the dynamic provider info discovery,
+* client_id from the client registration,
+* response_type, scope and redirect_uri from the client configuration and
+* state and nonce are dynamically created by the service instance.
+
+
+
 # Access token
 
 # User info
