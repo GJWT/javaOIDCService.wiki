@@ -158,6 +158,49 @@ As with the webfinger service updateServiceContext adds things to serviceContext
     serviceContext.getProviderConfigurationResponse().getClaims().get('authorization_endpoint'): https://example.com/authorization
 
 # Client registration
+By now you should recognize the pattern:
+
+    Service registration = new Registration(serviceContext, null, serviceConfig);
+    HttpArguments httpArguments =  registration.getRequestParameters(null);
+
+Now httpArguments contains 3 parts:
+
+    httpArguments.getUrl()
+        The URL to which the HTTP request should be sent
+    httpArguments.getBody()
+        A JSON document that should go in the body of the HTTP request
+    httpArguments.getHeader():
+        HTTP header to be used with the request
+
+and we got:
+
+    uri: https://example.com/registration
+    body: {
+        "application_type": "web",
+        "response_types": ["code"],
+        "contacts": ["ops@example.org"],
+        "jwks_uri": "https://example.org/static/jwks.json",
+        "token_endpoint_auth_method":
+        "client_secret_basic",
+        "redirect_uris": ["https://example.org/authz_cb"]
+        }
+    header: {'headers': {'Content-Type': 'application/json'}}
+
+The information in the body comes from the client configuration. If we use this information and does an HTTP POST to the provided URL we will receive a response like this:
+
+    {
+    "client_id": "zls2qhN1jO6A",
+    "client_secret": "c8434f28cf9375d9a7f3b50dcfdf6a20d6e702e310066874f794817f",
+    "registration_access_token": "NdGrGR7LCuzNtixvBFnDphGXv7wRcONn",
+    "registration_client_uri": "https://localhost:8080/oicrp/registration?client_id=zls2qhN1jO6A",
+    "client_secret_expires_at": 1517823388,
+    "client_id_issued_at": 1517736988,
+    "application_type": "web",
+    "response_types": ["code"],
+    "contacts": ["ops@example.com"],
+    "token_endpoint_auth_method": "client_secret_basic",
+    "redirect_uris": ["https://example.com/authz_cb"]
+    }
 
 # Authorization
 
