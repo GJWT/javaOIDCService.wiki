@@ -6,6 +6,7 @@ We start from knowing absolutely nothing, having to use WebFinger to find the OP
 TODO: Howto sensibly initialize in example:
 serviceContext, serviceConfig (Note, in examples serviceConfig is just like by magic the correct one),
 TODO: Also initialize stateDB in setup example
+TODO: divide header examples to httpArguments.getHeader().auth/content examples
 
 # Webfinger
 We will use WebFinger (RFC7033) to find out where we can learn more about the OP. What we have to start with is an user identifier provided by the user. The identifier we got was: foobar@example.com. With this information we can do:
@@ -245,5 +246,19 @@ I feed the HttpServletRequest request url and query parameters into the parseRes
 
 
 # Access token
+When sending an access token request I have to use the correct authorization code value. Code value with authentication response is stored to stateDb by state key value. We need to set state as argument to getRequestParameters:
+
+    Service accessToken = new AccessToken(serviceContext, stateDb, serviceConfig);
+    Map<String, Object> requestArguments = new HashMap<String, Object>(); 
+    requestArguments.put("state", stateValue);
+    HttpArguments httpArguments =  accessToken.getRequestParameters(requestArguments);
+
+The OIDC standard says that the redirect_uri used for the authorization request should be provided in the access token request, therefore the service will add it if I don’t.
+
+This time httpArguments has these three parts:
+
+    httpArguments.getUrl(): https://example.com/token
+    httpArguments.getBody(): grant_type=authorization_code&state=Oh3w3gKlvoM2ehFqlxI3HIK5&redirect_uri=https%3A%2F%2Fexample.org%2Fauthz_cb&code=Z0FBQUFBQmFkdFFjUVpFWE81SHU5N1N4N01aQWJ1Y3Y1MWFfMTVXXzhEcll2a0lkd0Z2Qk9lOHYtTUZjRnRjUzhNc1FOdm9RMGJ5aXhNUUtYSkdldTItRnBFVFV5YkhIVE5Gbk1VY2x2YmRuQXhxTEFSV2d6Zi1IaHE3SklpdndGbzRHR2tfT0Rwck5RTW1TalRwRUg0SE5JSUJtSC1lZU5HTXRjdkZXWXUzT3VodF8tdFhtX2NURFNiRXVhX1pFTFk1SXZ6NWhvSEdyXzNQRXVfZU9uTS1GZnB1dnVkYmRZSkh4VDdPWENlQ240al9GSkdFa1I0Yz0%3D&client_id=zls2qhN1jO6A
+    httpArguments.getHeader(): {'headers': {'Authorization': 'Basic emxzMnFoTjFqTzZBOmM4NDM0ZjI4Y2Y5Mzc1ZDlhN2YzYjUwZGNmZGY2YTIwZDZlNzAyZTMxMDA2Njg3NGY3OTQ4MTdm', 'Content-Type': 'application/x-www-form-urlencoded'}}
 
 # User info
