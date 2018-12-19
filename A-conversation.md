@@ -301,3 +301,13 @@ Parsing, verifying and storing away the information is done the usual way:
 
     Message message = userInfo.parseResponse(EntityUtils.toString(response.getEntity()), stateKey);
     userInfo.updateServiceContext(message, stateKey);
+
+And we are done !! :-)
+
+In the stateDb we have the following information:
+
+    AuthenticationRequest authRequest=stateDb.getItem(stateKey, MessageType.AUTHORIZATION_REQUEST);
+    AuthenticationResponse authResponse=stateDb.getItem(stateKey, MessageType.AUTHORIZATION_RESPONSE);
+    TokenResponse tokenResponse=stateDb.getItem(stateKey, MessageType.TOKEN_RESPONSE);
+    OpenIDSchema userInfo=stateDb.getItem(stateKey, MessageType.OpenIDSchema);
+
