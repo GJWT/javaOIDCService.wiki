@@ -3,10 +3,7 @@ This section will walk you through what might happen when a user wants to use OI
 We start from knowing absolutely nothing, having to use WebFinger to find the OP. Then follows dynamic provider info discovery and client registration before the user can be brought in and do the authentication/authorization bit. And lastly the RP will ask for an access token and after that information about the user.
 
 # Initial setup
-ServiceContext serviceContext = new ServiceContext();
-
-**TODO**: Howto sensibly initialize in example:
-serviceContext, serviceConfig (Note, in examples serviceConfig is just like by magic the correct one),
+**TODO**: ServiceContext serviceContext = new ServiceContext();
 **TODO**: Also initialize stateDB in setup example
 **TODO**: divide header examples to httpArguments.getHeader().auth/content examples
 
@@ -15,7 +12,7 @@ We will use WebFinger (RFC7033) to find out where we can learn more about the OP
 
     Map<String, Object> requestParams = new HashMap<>();
     requestParams.put(Constants.WEBFINGER_RESOURCE, "foobar@example.com");
-    Service webfinger = new Webfinger(serviceContext, serviceConfig);
+    Service webfinger = new Webfinger(serviceContext, null);
     HttpArguments httpArguments =  webfinger.getRequestParameters(requestParams);
 
 Running the method getRequestParameters will return the information necessary to do a HTTP request. In this case the value of httpArguments.getUrl() will be:
@@ -50,7 +47,7 @@ And that is all we need to fetch the provider info.
 # Provider info discovery
 We use the same process as with webfinger but with another service instance:
 
-    Service discovery = new ProviderInfoDiscovery(serviceContext, null, serviceConfig);
+    Service discovery = new ProviderInfoDiscovery(serviceContext, null, null);
     HttpArguments httpArguments =  discovery.getRequestParameters(null);
 
 httpArguments.getUrl() will now contain
@@ -163,7 +160,7 @@ As with the webfinger service updateServiceContext adds things to serviceContext
 # Client registration
 By now you should recognize the pattern:
 
-    Service registration = new Registration(serviceContext, null, serviceConfig);
+    Service registration = new Registration(serviceContext, null, null);
     HttpArguments httpArguments =  registration.getRequestParameters(null);
 
 Now httpArguments contains 3 parts:
@@ -222,7 +219,7 @@ In the following example I’m using code flow since that allows me to show more
 
 Like when I used the other services this one is no different except for stateDb is now needed:
 
-    Service authentication = new Authentication(serviceContext, stateDb, serviceConfig)
+    Service authentication = new Authentication(serviceContext, stateDb, null)
     HttpArguments httpArguments =  authentication.getRequestParameters(null);
 
 httpArguments will only contain one piece of data and that is a URL:
@@ -250,7 +247,7 @@ I feed the HttpServletRequest request url and query parameters into the parseRes
 # Access token
 When sending an access token request I have to use the correct authorization code value. Code value with authentication response is stored to stateDb by state key value. We need to set state as argument to getRequestParameters:
 
-    Service accessToken = new AccessToken(serviceContext, stateDb, serviceConfig);
+    Service accessToken = new AccessToken(serviceContext, stateDb, null);
     Map<String, Object> requestArguments = new HashMap<String, Object>(); 
     requestArguments.put("state", stateKey);
     HttpArguments httpArguments =  accessToken.getRequestParameters(requestArguments);
@@ -288,7 +285,7 @@ Note that we need to provide the methods with the state parameter so they will k
 
 Again we have to provide the getRequestParameters method with the correct state value:
 
-    Service userInfo = new UserInfo(serviceContext, stateDb, serviceConfig);
+    Service userInfo = new UserInfo(serviceContext, stateDb, null);
     Map<String, Object> requestArguments = new HashMap<String, Object>(); 
     requestArguments.put("state", stateKey);
     HttpArguments httpArguments =  userInfo.getRequestParameters(requestArguments);
