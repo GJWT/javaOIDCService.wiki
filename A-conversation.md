@@ -250,7 +250,7 @@ When sending an access token request I have to use the correct authorization cod
 
     Service accessToken = new AccessToken(serviceContext, stateDb, serviceConfig);
     Map<String, Object> requestArguments = new HashMap<String, Object>(); 
-    requestArguments.put("state", stateValue);
+    requestArguments.put("state", stateKey);
     HttpArguments httpArguments =  accessToken.getRequestParameters(requestArguments);
 
 The OIDC standard says that the redirect_uri used for the authorization request should be provided in the access token request, therefore the service will add it if I don’t.
