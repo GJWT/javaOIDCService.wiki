@@ -41,7 +41,6 @@ Doing HTTP GET on this URL will return a JSON document that looks like this:
 To parse it (set to variable named response) and use it I can run another method provide by the service instance:
 
     Message message = webfinger.parseResponse(EntityUtils.toString(response.getEntity()), null);
-    webfinger.updateServiceContext(message, null);
 
 It’s assumed that message contains the JSON document mentioned above. parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
 
