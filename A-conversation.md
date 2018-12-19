@@ -3,10 +3,10 @@ This section will walk you through what might happen when a user wants to use OI
 We start from knowing absolutely nothing, having to use WebFinger to find the OP. Then follows dynamic provider info discovery and client registration before the user can be brought in and do the authentication/authorization bit. And lastly the RP will ask for an access token and after that information about the user.
 
 # Initial setup
-TODO: Howto sensibly initialize in example:
+**TODO**: Howto sensibly initialize in example:
 serviceContext, serviceConfig (Note, in examples serviceConfig is just like by magic the correct one),
-TODO: Also initialize stateDB in setup example
-TODO: divide header examples to httpArguments.getHeader().auth/content examples
+**TODO**: Also initialize stateDB in setup example
+**TODO**: divide header examples to httpArguments.getHeader().auth/content examples
 
 # Webfinger
 We will use WebFinger (RFC7033) to find out where we can learn more about the OP. What we have to start with is an user identifier provided by the user. The identifier we got was: foobar@example.com. With this information we can do:
@@ -279,5 +279,7 @@ We will deal with this in the now well know fashion:
     accessToken.updateServiceContext(message, stateKey);
 
 Note that we need to provide the methods with the state parameter so they will know where to find the correct information needed to verify the response and later store the received information.
+
+**TODO** Python version stores verified id token to stateDb and that is presented in this phase of documentation.
 
 # User info
