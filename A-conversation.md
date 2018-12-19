@@ -3,6 +3,8 @@ This section will walk you through what might happen when a user wants to use OI
 We start from knowing absolutely nothing, having to use WebFinger to find the OP. Then follows dynamic provider info discovery and client registration before the user can be brought in and do the authentication/authorization bit. And lastly the RP will ask for an access token and after that information about the user.
 
 # Initial setup
+ServiceContext serviceContext = new ServiceContext();
+
 **TODO**: Howto sensibly initialize in example:
 serviceContext, serviceConfig (Note, in examples serviceConfig is just like by magic the correct one),
 **TODO**: Also initialize stateDB in setup example
