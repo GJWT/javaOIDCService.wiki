@@ -241,8 +241,8 @@ I do HTTP GET on the provided URL and will eventually get redirected back to the
 
 I feed the HttpServletRequest request url and query parameters into the parseResponse method of the authentication service instance and hope for the best:
 
-    Message message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString(), stateDb);
-    authentication.updateServiceContext(message, stateDb);
+    Message message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString(), stateKey);
+    authentication.updateServiceContext(message, stateKey);
 
 
 # Access token
@@ -272,5 +272,12 @@ The response has this JSON document in the body:
     'token_type': 'Bearer',
     'id_token': 'eyJhbGciOiJSUzI1NiIsImtpZCI6IlEwMl92cXJIYlFpRk5kemZ4aFhUblhpMWphemZhTlFJMlNNa2NvNmMxdFEifQ.eyJpc3MiOiAiaHR0cHM6Ly9sb2NhbGhvc3Q6ODA4MC9vaWNycC9ycC11c2VyaW5mby1iZWFyZXItaGVhZGVyIiwgInN1YiI6ICIxYjJmYzkzNDFhMTZhZTRlMzAwODI5NjVkNTM3YWU0N2MyMWEwZjI3ZmQ0M2VhYjc4MzMwZWQ4MTc1MWFlNmRiIiwgImF1ZCI6IFsiemxzMnFoTjFqTzZBIl0sICJleHAiOiAxNTE3ODIzMzg4LCAiYWNyIjogIlBBU1NXT1JEIiwgImlhdCI6IDE1MTc3MzY5ODgsICJhdXRoX3RpbWUiOiAxNTE3NzM2OTg4LCAibm9uY2UiOiAiVXZ1ZExLejI4N1lCeVpkc1kzQUpvUEFsRVhRa0owZEsifQ.cOJYa-yNeVgHeitol2Zw3Z3TYh9Fxys8BwAmACSZEYzwNnt1DwSfvhLTOeSFcAh2vsrvmNh2HqOy4plnH5-uB-KIEJY3E9GTmmK5uZDGvtSfMXqq2M45MA-71lJx2xrWwE5aH59WWJkEOY9s-gl0KJyMh7VFFP-B86d_16rg2hB6y9ajH5ieR9mc_E0RdwZVDLF_uBcWj0tLiTH2AaZK4akCAiFUant261M2OQnreJ7D6WPfZl_UHYPCm_6nhazvrQuovj9ahxAnqkg3UFBSycX4qr1brfi1Ak-xKRdTQ08NYJwtC8JVxSM0ic3E2XsOIW0hThofKwQUiolWW4yq0Q',
     }
+
+We will deal with this in the now well know fashion:
+
+    Message message = accessToken.parseResponse(EntityUtils.toString(response.getEntity()), stateKey);
+    accessToken.updateServiceContext(message, stateKey);
+
+Note that we need to provide the methods with the state parameter so they will know where to find the correct information needed to verify the response and later store the received information.
 
 # User info
