@@ -3,9 +3,18 @@ This section will walk you through what might happen when a user wants to use OI
 We start from knowing absolutely nothing, having to use WebFinger to find the OP. Then follows dynamic provider info discovery and client registration before the user can be brought in and do the authentication/authorization bit. And lastly the RP will ask for an access token and after that information about the user.
 
 # Initial setup
-**TODO**: ServiceContext serviceContext = new ServiceContext();
-**TODO**: Also initialize stateDB in setup example
-**TODO**: divide header examples to httpArguments.getHeader().auth/content examples
+We prepare the initial setup for widely used and one of the simplest cases to configure. The RP does not assume OP to encrypt anything so we do not have to even publish any keys. 
+
+## ServiceContext
+Which is where information common to more then one service is kept. Initally all we need to set is redirect uri.
+
+    ServiceContext serviceContext = new ServiceContext();
+    context.setRedirectUris(Arrays.asList("https://your.rp.example.com/example/callback"));
+
+## State Database instance
+For this example we have an in-memory data store. 
+
+    State stateDb=new InMemoryStateImpl();
 
 # Webfinger
 We will use WebFinger (RFC7033) to find out where we can learn more about the OP. What we have to start with is an user identifier provided by the user. The identifier we got was: foobar@example.com. With this information we can do:
