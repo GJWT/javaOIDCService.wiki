@@ -283,3 +283,21 @@ Note that we need to provide the methods with the state parameter so they will k
 **TODO** Python version stores verified id token to stateDb and that is presented in this phase of documentation.
 
 # User info
+
+Again we have to provide the getRequestParameters method with the correct state value:
+
+    Service userInfo = new UserInfo(serviceContext, stateDb, serviceConfig);
+    Map<String, Object> requestArguments = new HashMap<String, Object>(); 
+    requestArguments.put("state", stateKey);
+    HttpArguments httpArguments =  userInfo.getRequestParameters(requestArguments);
+
+And the response is a JSON document:
+
+    {"sub": "1b2fc9341a16ae4e30082965d537ae47c21a0f27fd43eab78330ed81751ae6db"}
+
+Only the sub parameter because the asked for scope was ‘openid’.
+
+Parsing, verifying and storing away the information is done the usual way:
+
+    Message message = userInfo.parseResponse(EntityUtils.toString(response.getEntity()), stateKey);
+    userInfo.updateServiceContext(message, stateKey);
