@@ -248,7 +248,7 @@ I do HTTP GET on the provided URL and will eventually get redirected back to the
 
 I feed the HttpServletRequest request url and query parameters into the parseResponse method of the authentication service instance and hope for the best. Notice that from now on we start to update service context per stateKey.
 
-    message = authentication.parseResponse(redirectUrlWithQueryStringParameters);
+    message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString());
     String stateKey=(String) message.getClaims().get("state");
     authentication.updateServiceContext(message, stateKey);
 
