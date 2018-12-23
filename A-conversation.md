@@ -227,8 +227,8 @@ In the following example I’m using code flow since that allows me to show more
 
 Like when I used the other services this one is no different except for stateDb is now needed:
 
-    Authentication authentication = new Authentication(serviceContext, stateDb, null)
-    HttpArguments httpArguments =  authentication.getRequestParameters(null);
+    Authentication authentication = new Authentication(serviceContext, stateDb, null);
+    httpArguments =  authentication.getRequestParameters(null);
 
 httpArguments will only contain one piece of data and that is a URL:
 
