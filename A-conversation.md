@@ -286,7 +286,7 @@ The response has this JSON document in the body:
     'id_token': 'eyJhbGciOiJSUzI1NiIsImtpZCI6IlEwMl92cXJIYlFpRk5kemZ4aFhUblhpMWphemZhTlFJMlNNa2NvNmMxdFEifQ.eyJpc3MiOiAiaHR0cHM6Ly9sb2NhbGhvc3Q6ODA4MC9vaWNycC9ycC11c2VyaW5mby1iZWFyZXItaGVhZGVyIiwgInN1YiI6ICIxYjJmYzkzNDFhMTZhZTRlMzAwODI5NjVkNTM3YWU0N2MyMWEwZjI3ZmQ0M2VhYjc4MzMwZWQ4MTc1MWFlNmRiIiwgImF1ZCI6IFsiemxzMnFoTjFqTzZBIl0sICJleHAiOiAxNTE3ODIzMzg4LCAiYWNyIjogIlBBU1NXT1JEIiwgImlhdCI6IDE1MTc3MzY5ODgsICJhdXRoX3RpbWUiOiAxNTE3NzM2OTg4LCAibm9uY2UiOiAiVXZ1ZExLejI4N1lCeVpkc1kzQUpvUEFsRVhRa0owZEsifQ.cOJYa-yNeVgHeitol2Zw3Z3TYh9Fxys8BwAmACSZEYzwNnt1DwSfvhLTOeSFcAh2vsrvmNh2HqOy4plnH5-uB-KIEJY3E9GTmmK5uZDGvtSfMXqq2M45MA-71lJx2xrWwE5aH59WWJkEOY9s-gl0KJyMh7VFFP-B86d_16rg2hB6y9ajH5ieR9mc_E0RdwZVDLF_uBcWj0tLiTH2AaZK4akCAiFUant261M2OQnreJ7D6WPfZl_UHYPCm_6nhazvrQuovj9ahxAnqkg3UFBSycX4qr1brfi1Ak-xKRdTQ08NYJwtC8JVxSM0ic3E2XsOIW0hThofKwQUiolWW4yq0Q',
     }
 
-We will deal with this in the now well know fashion:
+We will deal with this in the now well known fashion:
 
     message = accessToken.parseResponse(response, stateKey);
     accessToken.updateServiceContext(message, stateKey);
@@ -300,9 +300,9 @@ Note that we need to provide the methods with the stateKey parameter so they wil
 Again we have to provide the getRequestParameters method with the correct state value:
 
     UserInfo userInfo = new UserInfo(serviceContext, stateDb, null);
-    Map<String, Object> requestArguments = new HashMap<String, Object>(); 
+    requestArguments = new HashMap<String, Object>(); 
     requestArguments.put("state", stateKey);
-    HttpArguments httpArguments =  userInfo.getRequestParameters(requestArguments);
+    httpArguments =  userInfo.getRequestParameters(requestArguments);
 
 And the response is a JSON document:
 
@@ -312,7 +312,7 @@ Only the sub parameter because the asked for scope was ‘openid’.
 
 Parsing, verifying and storing away the information is done the usual way:
 
-    Message message = userInfo.parseResponse(EntityUtils.toString(response.getEntity()), stateKey);
+    message = userInfo.parseResponse(response, stateKey);
     userInfo.updateServiceContext(message, stateKey);
 
 And we are done !! :-)
