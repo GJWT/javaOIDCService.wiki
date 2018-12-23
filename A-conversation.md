@@ -251,6 +251,11 @@ I feed the HttpServletRequest request url and query parameters into the parseRes
     message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString());
     authentication.updateServiceContext(message);
 
+Now, for next phases we need values of state and code parameters: 
+
+    String stateKey=(String) message.getClaims().get("state");
+    String code=(String) message.getClaims().get("code");
+
 
 # Access token
 When sending an access token request I have to use the correct authorization code value. Code value with authentication response is stored to stateDb by state key value. We need to set state as argument to getRequestParameters:
