@@ -38,13 +38,13 @@ Doing HTTP GET on this URL will return a JSON document that looks like this:
       "expires": "2018-02-04T11:08:41Z"
     }
 
-To parse it (set to variable named response) and use it I can run another method provide by the service instance:
+To parse it (String variable response) and use it I can run another method provide by the service instance:
 
-    Message message = webfinger.parseResponse(EntityUtils.toString(response.getEntity()), null);
+    Message message = webfinger.parseResponse(response);
 
-It’s assumed that message contains the JSON document mentioned above. parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
+It’s assumed that message contains the JSON document mentioned above. Method parseResponse only parses the response. So apart from that method we also need to invoke updateServiceContext:
 
-    webfinger.updateServiceContext(message, null);
+    webfinger.updateServiceContext(message);
 
 The result of this is that the information in serviceContext will change. We now have this:
 
