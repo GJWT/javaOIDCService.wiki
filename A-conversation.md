@@ -248,8 +248,8 @@ I do HTTP GET on the provided URL and will eventually get redirected back to the
 
 I feed the HttpServletRequest request url and query parameters into the parseResponse method of the authentication service instance and hope for the best:
 
-    Message message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString(), stateKey);
-    authentication.updateServiceContext(message, stateKey);
+    message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString());
+    authentication.updateServiceContext(message);
 
 
 # Access token
