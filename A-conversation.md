@@ -254,12 +254,13 @@ I feed the HttpServletRequest request url and query parameters into the parseRes
 
 
 # Access token
-When sending an access token request I have to use the correct authorization code value. Code value with authentication response is stored to stateDb by state key value. We need to set state as argument to getRequestParameters:
+When sending an access token request I have to use the correct authorization code value. Code value with authentication response is stored to stateDb by state key value. We need to set state as pre constructor argument:
 
     AccessToken accessToken = new AccessToken(serviceContext, stateDb, null);
-    Map<String, Object> requestArguments = new HashMap<String, Object>(); 
-    requestArguments.put("state", stateKey);
-    httpArguments =  accessToken.getRequestParameters(requestArguments);
+    Map<String, Object> preConstructorArgs = new HashMap<String, Object>(); 
+    preConstructorArgs.put("state", stateKey);
+    accessToken.setPreConstructorArgs(preConstructorArgs);
+    httpArguments =  accessToken.getRequestParameters(null);
 
 The OIDC standard says that the redirect_uri used for the authorization request should be provided in the access token request, therefore the service will add it if I don’t.
 
@@ -293,10 +294,10 @@ Note that we need to provide the methods with the stateKey parameter so they wil
 
 # User info
 
-Again we have to provide the getRequestParameters method with the correct state value:
+Again we have to provide the pre constructor method with the correct state value:
 
     UserInfo userInfo = new UserInfo(serviceContext, stateDb, null);
-    Map<String, Object> preConstructorArgs = new HashMap<String, Object>(); 
+    preConstructorArgs = new HashMap<String, Object>(); 
     preConstructorArgs.put("state", stateKey);
     userInfo.setPreConstructorArgs(preConstructorArgs);
     httpArguments =  userInfo.getRequestParameters(null);
