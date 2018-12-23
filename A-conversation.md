@@ -263,15 +263,16 @@ When sending an access token request I have to use the correct authorization cod
     AccessToken accessToken = new AccessToken(serviceContext, stateDb, null);
     Map<String, Object> requestArguments = new HashMap<String, Object>(); 
     requestArguments.put("state", stateKey);
-    HttpArguments httpArguments =  accessToken.getRequestParameters(requestArguments);
+    httpArguments =  accessToken.getRequestParameters(requestArguments);
 
 The OIDC standard says that the redirect_uri used for the authorization request should be provided in the access token request, therefore the service will add it if I don’t.
 
-This time httpArguments has these three parts:
+This time httpArguments has these four parts:
 
     httpArguments.getUrl(): https://example.com/token
     httpArguments.getBody(): grant_type=authorization_code&state=Oh3w3gKlvoM2ehFqlxI3HIK5&redirect_uri=https%3A%2F%2Fexample.org%2Fauthz_cb&code=Z0FBQUFBQmFkdFFjUVpFWE81SHU5N1N4N01aQWJ1Y3Y1MWFfMTVXXzhEcll2a0lkd0Z2Qk9lOHYtTUZjRnRjUzhNc1FOdm9RMGJ5aXhNUUtYSkdldTItRnBFVFV5YkhIVE5Gbk1VY2x2YmRuQXhxTEFSV2d6Zi1IaHE3SklpdndGbzRHR2tfT0Rwck5RTW1TalRwRUg0SE5JSUJtSC1lZU5HTXRjdkZXWXUzT3VodF8tdFhtX2NURFNiRXVhX1pFTFk1SXZ6NWhvSEdyXzNQRXVfZU9uTS1GZnB1dnVkYmRZSkh4VDdPWENlQ240al9GSkdFa1I0Yz0%3D&client_id=zls2qhN1jO6A
-    httpArguments.getHeader(): {'headers': {'Authorization': 'Basic emxzMnFoTjFqTzZBOmM4NDM0ZjI4Y2Y5Mzc1ZDlhN2YzYjUwZGNmZGY2YTIwZDZlNzAyZTMxMDA2Njg3NGY3OTQ4MTdm', 'Content-Type': 'application/x-www-form-urlencoded'}}
+    httpArguments.getHeader().getAuthorization(): 'Basic emxzMnFoTjFqTzZBOmM4NDM0ZjI4Y2Y5Mzc1ZDlhN2YzYjUwZGNmZGY2YTIwZDZlNzAyZTMxMDA2Njg3NGY3OTQ4MTdm'
+   httpArguments.getHeader().getContentType(): 'application/x-www-form-urlencoded'
 
 Url was picked from the discovered provider info. The Authorization header looks like it does because the default client authentication method is defined to be ‘client_secret_basic’. The body is, a bit surprising but according to the standard, urlencoded.
 
@@ -287,10 +288,10 @@ The response has this JSON document in the body:
 
 We will deal with this in the now well know fashion:
 
-    Message message = accessToken.parseResponse(EntityUtils.toString(response.getEntity()), stateKey);
+    message = accessToken.parseResponse(response, stateKey);
     accessToken.updateServiceContext(message, stateKey);
 
-Note that we need to provide the methods with the state parameter so they will know where to find the correct information needed to verify the response and later store the received information.
+Note that we need to provide the methods with the stateKey parameter so they will know where to find the correct information needed to verify the response and later store the received information.
 
 **TODO** Python version stores verified id token to stateDb and that is presented in this phase of documentation.
 
