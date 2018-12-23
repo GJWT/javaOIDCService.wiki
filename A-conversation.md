@@ -169,18 +169,18 @@ As with the webfinger service updateServiceContext adds things to serviceContext
 By now you should recognize the pattern:
 
     Registration registration = new Registration(serviceContext, null, null);
-    HttpArguments httpArguments =  registration.getRequestParameters(null);
+    httpArguments =  registration.getRequestParameters(null);
 
-Now httpArguments contains 3 parts:
+Now httpArguments contains 3 relevant parts:
 
 * httpArguments.getUrl(): The URL to which the HTTP request should be sent
 * httpArguments.getBody(): A JSON document that should go in the body of the HTTP request
-* httpArguments.getHeader(): HTTP header to be used with the request
+* httpArguments.getHeader().getContentType(): HTTP content type header to be used with the request
 
 and we got:
 
-    uri: https://example.com/registration
-    body: {
+    uri: 'https://example.com/registration'
+    body: '{
         "application_type": "web",
         "response_types": ["code"],
         "contacts": ["ops@example.org"],
@@ -188,8 +188,8 @@ and we got:
         "token_endpoint_auth_method":
         "client_secret_basic",
         "redirect_uris": ["https://example.org/authz_cb"]
-        }
-    header: {'headers': {'Content-Type': 'application/json'}}
+        }'
+    content type: 'application/json'
 
 The information in the body comes from the client configuration. If we use this information and do HTTP POST to the provided URL we will receive a response like this:
 
