@@ -246,15 +246,11 @@ I do HTTP GET on the provided URL and will eventually get redirected back to the
 
     state=Oh3w3gKlvoM2ehFqlxI3HIK5&scope=openid&code=Z0FBQUFBQmFkdFFjUVpFWE81SHU5N1N4N01aQWJ1Y3Y1MWFfMTVXXzhEcll2a0lkd0Z2Qk9lOHYtTUZjRnRjUzhNc1FOdm9RMGJ5aXhNUUtYSkdldTItRnBFVFV5YkhIVE5Gbk1VY2x2YmRuQXhxTEFSV2d6Zi1IaHE3SklpdndGbzRHR2tfT0Rwck5RTW1TalRwRUg0SE5JSUJtSC1lZU5HTXRjdkZXWXUzT3VodF8tdFhtX2NURFNiRXVhX1pFTFk1SXZ6NWhvSEdyXzNQRXVfZU9uTS1GZnB1dnVkYmRZSkh4VDdPWENlQ240al9GSkdFa1I0Yz0%3D&iss=https%3A%2F%2Fexample.com&client_id=zls2qhN1jO6A
 
-I feed the HttpServletRequest request url and query parameters into the parseResponse method of the authentication service instance and hope for the best:
+I feed the HttpServletRequest request url and query parameters into the parseResponse method of the authentication service instance and hope for the best. Notice that from now on we start to update service context per stateKey.
 
-    message = authentication.parseResponse(request.getRequestURL() + "?" + request.getQueryString());
-    authentication.updateServiceContext(message);
-
-Now, for next phases we need values of state and code parameters: 
-
+    message = authentication.parseResponse(redirectUrlWithQueryStringParameters);
     String stateKey=(String) message.getClaims().get("state");
-    String code=(String) message.getClaims().get("code");
+    authentication.updateServiceContext(message, stateKey);
 
 
 # Access token
