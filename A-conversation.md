@@ -169,7 +169,7 @@ As with the webfinger service updateServiceContext adds things to serviceContext
 By now you should recognize the pattern:
 
     Registration registration = new Registration(serviceContext, null, null);
-    httpArguments =  registration.getRequestParameters(null);
+    httpArguments = registration.getRequestParameters(null);
 
 Now httpArguments contains 3 relevant parts:
 
@@ -179,7 +179,7 @@ Now httpArguments contains 3 relevant parts:
 
 and we got:
 
-    uri: 'https://example.com/registration'
+    url: 'https://example.com/registration'
     body: '{
         "application_type": "web",
         "response_types": ["code"],
@@ -211,8 +211,8 @@ Again a JSON document. This is the OP’s response to the RP’s registration re
 
 We feed the response to parseResponse which will parse, verify and interpret the response and then we update the serviceContext. 
 
-    Message message = registration.parseResponse(EntityUtils.toString(response.getEntity()), null);
-    discovery.updateServiceContext(message, null);
+    message = registration.parseResponse(response);
+    registration.updateServiceContext(message);
 
 The information stored in serviceContext is mostly under serviceContext.getRegistrationResponse() but some, more important, will be stored at a directly reachable place:
 
