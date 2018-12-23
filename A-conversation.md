@@ -296,9 +296,10 @@ Note that we need to provide the methods with the stateKey parameter so they wil
 Again we have to provide the getRequestParameters method with the correct state value:
 
     UserInfo userInfo = new UserInfo(serviceContext, stateDb, null);
-    requestArguments = new HashMap<String, Object>(); 
-    requestArguments.put("state", stateKey);
-    httpArguments =  userInfo.getRequestParameters(requestArguments);
+    Map<String, Object> preConstructorArgs = new HashMap<String, Object>(); 
+    preConstructorArgs.put("state", stateKey);
+    userInfo.setPreConstructorArgs(preConstructorArgs);
+    httpArguments =  userInfo.getRequestParameters(null);
 
 And the response is a JSON document:
 
