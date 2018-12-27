@@ -14,7 +14,7 @@ Any request parameter value may be set as an argument to getRequestParameters in
 * **redirect_uri**: If not set as request argument the value is located from ServiceContext. If ServiceContext has no ServiceContext.getCallBack() per response mode / response type callback map defined, we pick first generally listed redirect uri from ServiceContext.getRedirectUris(). If there is per response mode / response type callback map available we apply it in following order. 1) If response_mode is form_post, we use redirect uri value mapped for it if it exists. 2) If response_type is code, we use redirect uri value mapped for it if it exists. 3) For other response types we use redirect uri value mapped for response_type implicit if it exists. This evaluation may end in not setting redirect_uri value as the value cannot just be created and thus leading to error as it is also a mandatory parameter.
 * **response_type**: If not set as request argument the value is located from ServiceContext.getBehavior() as the first item in array claim 'response_types'. 
 * **scope**: If not set as request argument value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
-* **nonce**: If not set as request argument the value is created automatically (TODO: code change).
+* **nonce**: If not set as request argument the value is created automatically.
 
 ### Post Constructor Parameters
 The initial formed request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
