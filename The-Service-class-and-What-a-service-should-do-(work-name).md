@@ -28,3 +28,19 @@ The initial formed request may be further adjusted with post constructor directi
 * **keytransport_key**: Key for encrypting the request. If not set, KeyJar is used for locating suitable key of the issuer.
 
 ### Example
+
+## UserInfo
+The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication.
+
+### Request Parameters
+Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters _may_ be left out of request parameter map as they are automatically processed:
+
+* **access_token**: If not set as request argument the value is located from state database. In the latter case, the post constructor argument 'state' must be set.
+
+### Post Constructor Parameters
+The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
+
+* **state**: Key to locate access token from state database in the case access_token is not set as request argument.
+
+
+
