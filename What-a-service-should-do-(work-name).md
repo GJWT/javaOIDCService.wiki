@@ -1,5 +1,5 @@
 # Services
-Something generic about the services
+Something generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page.
 
 ## Authentication Service
 
