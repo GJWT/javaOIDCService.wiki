@@ -40,7 +40,7 @@ Any request parameter value may be set as an argument to getRequestParameters in
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
 
-* **state**: Key to locate access token from state database in the case access_token is not set as request argument.
+* **state**: Key to locate access token from state database in the case access_token is not set as request parameter.
 
 
 
