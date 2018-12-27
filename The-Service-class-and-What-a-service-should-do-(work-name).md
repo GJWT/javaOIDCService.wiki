@@ -1,5 +1,5 @@
 # Services
-Something generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page.
+Something generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page. So this would be combination of The Service class and What a service should do
 
 ## Authentication Service
 
