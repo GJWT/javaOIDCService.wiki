@@ -42,5 +42,5 @@ The forming of request may be further adjusted with post constructor directives 
 
 * **state**: Key to locate access token from state database in the case access_token is not set as request parameter.
 
-
+### Example
 
