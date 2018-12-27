@@ -6,7 +6,7 @@ Something generic about the services
 ### Service description
 The Authorization Endpoint performs Authentication of the End-User. This is done by sending the User Agent to the Authorization Server’s Authorization Endpoint for Authentication and Authorization, using request parameters defined by OAuth 2.0 and additional parameters and parameter values defined by OpenID Connect.
 
-### Pre request work
+### Request Parameters
 Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters _may_ be left out of request parameter map as they are automatically processed:
 
 * **client_id**: If not set as request argument the value is located from ServiceContext.  
@@ -15,3 +15,11 @@ Any request parameter value may be set as an argument to getRequestParameters in
 * **response_type**: If not set as request argument the value is located from ServiceContext.getBehavior() as the first item in array claim 'response_types'. 
 * **scope**: If not set as request argument value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
 * **nonce**: If not set as request argument the value is created automatically (TODO: code change).
+
+### Post Request Parameters
+The initial formed request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
+
+* **request_method**: If value equals to 'request' a request object by value is created. If value equals to 'request_uri' a request object by reference is created.
+* **request_object_signing_alg**: Request object signing algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to RS256.
+* **request_object_encryption_alg**: Request object encryption key transport algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to none.
+* **request_object_encryption_enc**: Request object encryption content encryption algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to none. Value must resolve if request object encryption key transport algorithm is defined.
