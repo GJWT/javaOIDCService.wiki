@@ -16,10 +16,13 @@ Any request parameter value may be set as an argument to getRequestParameters in
 * **scope**: If not set as request argument value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
 * **nonce**: If not set as request argument the value is created automatically (TODO: code change).
 
-### Post Request Parameters
+### Post Constructor Parameters
 The initial formed request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
 
 * **request_method**: If value equals to 'request' a request object by value is created. If value equals to 'request_uri' a request object by reference is created.
 * **request_object_signing_alg**: Request object signing algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to RS256.
 * **request_object_encryption_alg**: Request object encryption key transport algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to none.
 * **request_object_encryption_enc**: Request object encryption content encryption algorithm. If not set a value from ServiceContext().getBehavior() is used, defaulting to none. Value must resolve if request object encryption key transport algorithm is defined.
+* **key**: Key for signing the request. If not set, KeyJar is used for locating suitable key.
+* **sig_kid**: Kid to help locate correct signing key from KeyJar.
+* **keytransport_key**: Key for encrypting the request. If not set, KeyJar is used for locating suitable key of the issuer.
