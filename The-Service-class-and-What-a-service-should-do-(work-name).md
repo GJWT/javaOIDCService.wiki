@@ -20,6 +20,19 @@ Obtaining OpenID Provider Configuration Information is decribed in https://openi
 
 ### Example
 
+## Registration Service
+
+### Service description
+Registration service register client dynamically as described in https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration.
+
+### Request Parameters
+Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters _may_ be left out of request parameter map as they are automatically processed:
+
+
+
+
+### Example
+
 ## Authentication Service
 
 ### Service description
