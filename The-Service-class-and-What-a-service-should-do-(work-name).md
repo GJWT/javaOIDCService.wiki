@@ -30,7 +30,7 @@ Any request parameter value may be set as an argument to getRequestParameters in
 
 * **redirect_uris**: If not set as request argument, the value is located from in ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getCallBack() or from ServiceContext.getRedirectUris() giving precedence to getCallBack().
 * **response_types**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **grant_types**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **grant_types**: Value set automatically based on response_type value.
 * **application_type**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
 * **contacts**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
 * **client_name**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
