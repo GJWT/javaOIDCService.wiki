@@ -93,7 +93,7 @@ The initial formed request may be further adjusted with post constructor directi
 ## AccessToken Service
 
 ### Service description
-To obtain an Access Token, an ID Token, and optionally a Refresh Token, the RP sends a Token Request to the Token Endpoint to obtain a Token Response.
+To obtain an Access Token, an ID Token, and optionally a Refresh Token, the RP sends a Token Request to the Token Endpoint to obtain a Token Response. This is described in https://openid.net/specs/openid-connect-core-1_0.html#TokenEndpoint.
 
 ### Request Parameters
 As with other services request parameters may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. The service however gives precedence to values located from state database and common use cases do not require user to set any request parameters.
@@ -102,8 +102,6 @@ As with other services request parameters may be set as an argument to getReques
 * **code**: Precence given to value located from state database. 
 * **redirect_uri**: Precence given to value located from state database. 
 * **client_id**: Precence given to value located from state database. 
-* **client_secret**: Precence given to value located from state database. 
-* **state**: Precence given to value located from state database. 
 
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
