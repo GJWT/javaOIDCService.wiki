@@ -1,5 +1,5 @@
 # Services
-Something generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page. So this would be combination of The Service class and What a service should do
+Generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page on a more complete example. Also refer to ServiceContext documentation as it directs a lot how services behave. Maybe there should be some notes per service about the most relevant Service context features related to the service.
 
 ## Webfinger Service
 
