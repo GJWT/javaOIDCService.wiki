@@ -13,6 +13,12 @@ Any request parameter value must be set as an argument to getRequestParameters i
 
 ### Example
 
+## ProviderInfoDiscovery Service
+
+### Service description
+Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information.
+
+### Example
 
 ## Authentication Service
 
