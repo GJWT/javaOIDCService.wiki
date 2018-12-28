@@ -88,8 +88,6 @@ The initial formed request may be further adjusted with post constructor directi
 * **sig_kid**: May be used to locate specific signing key from KeyJar.
 * **keytransport_key**: Key for encrypting the request. If not set, KeyJar is used for locating suitable key of the issuer.
 
-### Example
-
 ## AccessToken Service
 
 ### Service description
@@ -107,8 +105,6 @@ As with other services request parameters may be set as an argument to getReques
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
 
 * **state**: Key to locate request parameters from state database. 
-
-### Example
 
 ## RefreshAccessToken Service
 
@@ -128,8 +124,6 @@ The forming of request may be further adjusted with post constructor directives 
 
 * **state**: Key to locate request parameters from state database. 
 
-### Example
-
 ## UserInfo Service
 
 ### Service description
@@ -145,5 +139,4 @@ The forming of request may be further adjusted with post constructor directives 
 
 * **state**: Key to locate access token from state database in the case access_token is not set as request parameter.
 
-### Example
 
