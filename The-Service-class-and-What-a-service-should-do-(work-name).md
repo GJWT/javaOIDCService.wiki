@@ -122,7 +122,6 @@ As with other services request parameters may be set as an argument to getReques
 * **refresh_token**: Precedence given to value located from state database. 
 * **scope**: Precedence given to value located from state database. 
 * **client_id**: Precedence given to value located from state database. 
-* **client_secret**: Precedence given to value located from state database. 
 
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
