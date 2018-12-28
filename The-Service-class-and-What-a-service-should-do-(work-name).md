@@ -21,7 +21,7 @@ Set 'rel' claim to generate webfinger request for user 'user1@op.example.com':
 ## ProviderInfoDiscovery Service
 
 ### Service description
-Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information.
+Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information. The validated information is stored to ServiceContext. 
 
 ### ServiceContext
 The service expects that ServiceContext contains OP Issuer identifier.
