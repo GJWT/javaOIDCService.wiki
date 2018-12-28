@@ -65,10 +65,10 @@ Any request parameter value may be set as an argument to getRequestParameters in
 ## Authentication Service
 
 ### Service description
-The Authorization Endpoint performs Authentication of the End-User. This is done by sending the User Agent to the Authorization Server’s Authorization Endpoint for Authentication and Authorization, using request parameters defined by OAuth 2.0 and additional parameters and parameter values defined by OpenID Connect.
+The Authorization Endpoint performs Authentication of the End-User as decribed in https://openid.net/specs/openid-connect-core-1_0.html#Authentication. This is done by sending the User Agent to the Authorization Server’s Authorization Endpoint for Authentication and Authorization, using request parameters defined by OAuth 2.0 and additional parameters and parameter values defined by OpenID Connect.
 
 ### Request Parameters
-Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters _may_ be left out of request parameter map as they are automatically processed:
+Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters may usually be left out of request parameter map as they have also alternate sources:
 
 * **client_id**: If not set as request argument the value is located from ServiceContext.  
 * **state**: If not set as request argument the value is created automatically.
