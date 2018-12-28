@@ -109,7 +109,7 @@ The forming of request may be further adjusted with post constructor directives 
 ## RefreshAccessToken Service
 
 ### Service description
-To refresh an Access Token, the RP sends a Refresh Token Request to the Token Endpoint to obtain a Token Response.
+To refresh an Access Token, the RP sends a Refresh Token Request to the Token Endpoint to obtain a Token Response. This is described in https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken.
 
 ### Request Parameters
 As with other services request parameters may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. The service however gives precedence to values located from state database and common use cases do not require user to set any request parameters.
@@ -127,7 +127,7 @@ The forming of request may be further adjusted with post constructor directives 
 ## UserInfo Service
 
 ### Service description
-The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication.
+The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication. This is described in https://openid.net/specs/openid-connect-core-1_0.html#UserInfo.
 
 ### Request Parameters
 Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. 
