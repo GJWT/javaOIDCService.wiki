@@ -27,7 +27,7 @@ The service expects that ServiceContext contains OP Issuer identifier.
 Registration service register client dynamically as described in https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration.
 
 ### Request Parameters
-Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters _may_ be left out of request parameter map as they are automatically processed:
+Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters may be left out of request parameter map as they are automatically processed:
 
 * **redirect_uris**: If not set as request argument, the value is located from in ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getCallBack() or from ServiceContext.getRedirectUris() giving precedence to getCallBack().
 * **response_types**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
@@ -61,8 +61,6 @@ Any request parameter value may be set as an argument to getRequestParameters in
 * **request_uris**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
 * **post_logout_redirect_uris**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getPostLogoutRedirectUris()
 * **request_uris**: Generated automatically if required by OP configuration i.e. require_request_uri_registration is true.
-
-### Example
 
 ## Authentication Service
 
