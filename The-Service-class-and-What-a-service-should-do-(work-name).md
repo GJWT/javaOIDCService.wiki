@@ -12,7 +12,7 @@ Request parameter value is set as an argument to getRequestParameters in Map<Str
 * **resource**: Identifier for the target End-User that is the subject of the discovery request.
 * **rel**: URI identifying the type of service whose location is being requested. Expected to be http://openid.net/specs/connect/1.0/issuer and this value is automatically used by service unless overriden by this request parameter.
 
-### Parameter Example 
+### Example 
 Set 'rel' claim to generate webfinger request for user 'user1@op.example.com':
 
     requestParams.put("rel", "user1@op.example.com");
@@ -23,10 +23,10 @@ Set 'rel' claim to generate webfinger request for user 'user1@op.example.com':
 ### Service description
 Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information.
 
-### Expected ServiceContext configuration
+### ServiceContext
 The service expects that ServiceContext contains OP Issuer identifier.
 
-### Instantiation Example
+### Example
 Instantiate service with OP Issuer identifier:
 
     serviceContext.setIssuer("https://op.example.com");
