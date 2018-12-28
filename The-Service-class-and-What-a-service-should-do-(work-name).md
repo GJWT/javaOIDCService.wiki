@@ -1,6 +1,9 @@
 # Services
 Generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page on a more complete example. Also refer to ServiceContext documentation as it directs a lot how services behave. Maybe there should be some notes per service about the most relevant Service context features related to the service, as like how access token service chooses the client auth method.
 
+# Services and the parameters
+Now we list all services and the relevant parameters to operate with them. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for examples-
+
 ## Webfinger Service
 
 ### Service description
