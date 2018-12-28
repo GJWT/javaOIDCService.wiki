@@ -118,11 +118,11 @@ To refresh an Access Token, the RP sends a Refresh Token Request to the Token En
 ### Request Parameters
 As with other services request parameters may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. The service however gives precedence to values located from state database and common use cases do not require user to set any request parameters.
 
-* **grant_type**: Precence given to value located from state database.
-* **refresh_token**: Precence given to value located from state database. 
-* **scope**: Precence given to value located from state database. 
-* **client_id**: Precence given to value located from state database. 
-* **client_secret**: Precence given to value located from state database. 
+* **grant_type**: Precedence given to value located from state database.
+* **refresh_token**: Precedence given to value located from state database. 
+* **scope**: Precedence given to value located from state database. 
+* **client_id**: Precedence given to value located from state database. 
+* **client_secret**: Precedence given to value located from state database. 
 
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
