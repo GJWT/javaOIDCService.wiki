@@ -7,7 +7,7 @@ Something generic about the services. Describe here also the pattern on how to u
 OpenID Provider Issuer discovery is the process of determining the location of the OpenID Provider as described in https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery. 
 
 ### Request Parameters
-Request parameter value must be set as an argument to getRequestParameters in Map<String, Object> request parameter map. 
+Request parameter value is set as an argument to getRequestParameters in Map<String, Object> request parameter map. 
 
 * **resource**: Identifier for the target End-User that is the subject of the discovery request.
 * **rel**: URI identifying the type of service whose location is being requested. Expected to be http://openid.net/specs/connect/1.0/issuer and this value is automatically used by service unless overriden by this request parameter.
