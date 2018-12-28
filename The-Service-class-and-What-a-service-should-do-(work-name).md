@@ -1,6 +1,19 @@
 # Services
 Something generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page. So this would be combination of The Service class and What a service should do
 
+## Webfinger Service
+
+### Service description
+OpenID Provider Issuer discovery is the process of determining the location of the OpenID Provider as described in https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery. 
+
+### Request Parameters
+Any request parameter value must be set as an argument to getRequestParameters in Map<String, Object> request parameter map. 
+
+* **resource**: Identifier for the target End-User that is the subject of the discovery request.  
+
+### Example
+
+
 ## Authentication Service
 
 ### Service description
