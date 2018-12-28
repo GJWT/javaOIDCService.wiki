@@ -11,11 +11,6 @@ Request parameter value must be set as an argument to getRequestParameters in Ma
 
 * **resource**: Identifier for the target End-User that is the subject of the discovery request.
 * **rel**: URI identifying the type of service whose location is being requested. Expected to be http://openid.net/specs/connect/1.0/issuer and this value is automatically used by service unless overriden by this request parameter.
-  
-
-### Example
-    requestParams.put("resource", "someuser@op.example.com");
-    HttpArguments httpArguments = webfinger.getRequestParameters(requestParams);
 
 ## ProviderInfoDiscovery Service
 
