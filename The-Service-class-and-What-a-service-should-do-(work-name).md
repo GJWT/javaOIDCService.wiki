@@ -22,7 +22,7 @@ Request parameter value is set as an argument to getRequestParameters in Map<Str
 Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information. The validated information is stored to ServiceContext. 
 
 ### ServiceContext
-The service expects that ServiceContext contains OP Issuer identifier.
+This is propably the most simple service to use. The service expects that ServiceContext contains OP Issuer identifier. That is all the input it needs.
 
 ## Registration Service
 
