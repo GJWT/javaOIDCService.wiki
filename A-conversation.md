@@ -320,5 +320,6 @@ In the stateDb we have the following information:
     AuthenticationRequest authRequest=stateDb.getItem(stateKey, MessageType.AUTHORIZATION_REQUEST);
     AuthenticationResponse authResponse=stateDb.getItem(stateKey, MessageType.AUTHORIZATION_RESPONSE);
     TokenResponse tokenResponse=stateDb.getItem(stateKey, MessageType.TOKEN_RESPONSE);
+    IDToken iDToken=(IDToken)stateDb.getItem(stateKey, MessageType.VERIFIED_IDTOKEN);
     OpenIDSchema userInfo=stateDb.getItem(stateKey, MessageType.OpenIDSchema);
 
