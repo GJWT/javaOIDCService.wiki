@@ -43,10 +43,12 @@ If you looked already at the [full conversation](https://github.com/GJWT/javaOID
 
 ### Pre and Post Constructor Parameters
 The services read directives also from Post and Pre Constructor parameters. Each service will list on this page which of the parameters are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
+
+Examples..
  
 
 # Services and the parameters
-Now we list all services and the relevant parameters to operate with them. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for examples.
+Now we list all services and the relevant parameters to operate with them. 
 
 ## Webfinger Service
 
