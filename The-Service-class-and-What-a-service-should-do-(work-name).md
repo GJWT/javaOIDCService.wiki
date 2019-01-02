@@ -51,7 +51,7 @@ Now we list all services and the relevant parameters to operate with them. See [
 OpenID Provider Issuer discovery is the process of determining the location of the OpenID Provider as described in https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery. 
 
 ### Request Parameters
-Request parameter value is set as an argument to getRequestParameters in Map<String, Object> request parameter map. The only input required by the service is 'resource' parameter. Webfinger host is parsed automatically from resource parameter. Also 'rel' parameter is set automatically and need not to be set by caller.
+The only input required by the service is 'resource' parameter. Webfinger host is parsed automatically from resource parameter. Also 'rel' parameter is set automatically and need not to be set by caller.
 
 * **resource**: Identifier for the target End-User that is the subject of the discovery request.
 * **rel**: URI identifying the type of service whose location is being requested. Expected to be http://openid.net/specs/connect/1.0/issuer and this value is automatically used by service unless overriden by this request parameter.
@@ -71,7 +71,7 @@ This is propably the most simple service to use. The service expects that Servic
 Registration service register client dynamically as described in https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration.
 
 ### Request Parameters
-Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters may be left out of request parameter map as they have alternate sources:
+Following parameters may be left out of request parameter map as they have alternate sources:
 
 * **redirect_uris**: If not set as request argument, the value is located from in ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getCallBack() or from ServiceContext.getRedirectUris() giving precedence to getCallBack().
 * **response_types**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
@@ -112,7 +112,7 @@ Any request parameter value may be set as an argument to getRequestParameters in
 The Authorization Endpoint performs Authentication of the End-User as decribed in https://openid.net/specs/openid-connect-core-1_0.html#Authentication. This is done by sending the User Agent to the Authorization Server’s Authorization Endpoint for Authentication and Authorization, using request parameters defined by OAuth 2.0 and additional parameters and parameter values defined by OpenID Connect.
 
 ### Request Parameters
-Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. Following parameters may usually be left out of request parameter map as they have also alternate sources:
+Following parameters may usually be left out of request parameter map as they have also alternate sources:
 
 * **client_id**: If not set as request argument the value is located from ServiceContext.  
 * **state**: If not set as request argument the value is created automatically.
@@ -174,7 +174,6 @@ The forming of request may be further adjusted with post constructor directives 
 The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication. This is described in https://openid.net/specs/openid-connect-core-1_0.html#UserInfo.
 
 ### Request Parameters
-Any request parameter value may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. 
 
 * **access_token**: If not set as request argument the value is located from state database. In the latter case, the post constructor argument 'state' must be set.
 
