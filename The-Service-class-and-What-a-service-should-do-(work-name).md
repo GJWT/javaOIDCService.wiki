@@ -39,7 +39,10 @@ or already with the help of the ServiceConfiguration as you instantiate the Serv
     config.setRequestArguments(requestParams);
     Authentication authentication = new Authentication(serviceContext, stateDb, config);
  
-The general principle is that if you set the request parameter, scope in this case, using one of the two methods, the service will not try to create the value of the parameter automatically. If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you will notice that scope parameter value was never set there by the user. If the same parameter is set both by getRequestParameters(requestParams) argument and ServiceConfig in the initialization, the parameter in ServiceConfig will have the precedence.
+If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you noticed that scope parameter value was never set there by the user. That is because the service makes sure the scope parameter always has atleast value 'openid'. The general principle is that if you set the request parameter using one of the two mentionedmethods, the service will not try to create the value of the parameter automatically. Now, if the same parameter is set both by getRequestParameters(requestParams) argument and ServiceConfig in the initialization, the parameter in ServiceConfig will have the precedence.
+
+### Pre and Post Constructor Parameters
+The services read directives also from Post and Pre Constructor parameters. Each service will list on this page which of the parameters are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
  
 
 # Services and the parameters
