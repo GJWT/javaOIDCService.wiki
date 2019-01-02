@@ -9,6 +9,7 @@ There are seven OIDC services available in the library. Each of the service is a
 * [RefreshAccessToken](https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken)
 * [UserInfo](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)
 
+The use parttern is fairly simple. The services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java) carrying the state of the services, each service accumulating the information carried. ServiceContext will mainly take care of itself, you do not have to worry about it too much. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) on how the interaction with OP ideally moves forward, leaving developer (only) the responsibility of making those actual HTTP calls and directing user to Authorization endpoint.
 
 # Services and the parameters
 Now we list all services and the relevant parameters to operate with them. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for examples.
