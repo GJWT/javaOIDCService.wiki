@@ -20,12 +20,26 @@ First step, initialize the service, pass the ServiceContext to it. Call getReque
     Registration registration = new Registration(serviceContext, null, null);
     httpArguments = registration.getRequestParameters(null);
 
-Now, as a response you will get HttpArguments that you will use to make HTTP call to OP. The response of that is given back to service to parse it and to update the ServiceContext.
+Now, as a response you will get HttpArguments that you will use to make HTTP call to OP. The response of that is given back to service to parse it and to update the ServiceContext..
 
     registration.updateServiceContext(registration.parseResponse(response));
 
-Now, it is fairly obvious that there has to be quite a lot of information already in the ServiceContext for previous to happen successfully, with no other arguments from the developer. Based on the information provided on this page you should be able to initialize Registration by yoursellf, without the help of ProviderInfoDiscovery for instance. For that you need more ways to to communicate with the service
+.. and you are done. ServiceContext contains now information like client_id and client_secret. Now, it is fairly obvious that there has to be quite a lot of information already in the ServiceContext for previous to happen successfully, with no other arguments from the developer. Based on the information provided on this page you should be able to initialize Registration even by yourself, without the help of ProviderInfoDiscovery for instance. There are 3 different structures and two ways to pass to pass those structures for you to configure the service.
 
+## Request Parameters
+You may add Request Parameters to the request the service creates. This may be done by to ways, either passing them directly in getRequestParameters call
+
+    Map<String, Object> requestParams = new HashMap<>();
+    requestParams.put("scope", "openid email");
+    authentication.getRequestParameters(requestParams);
+
+or already with the help of the ServiceConfiguration as you instantiate the Service.
+
+    ServiceConfig config = new ServiceConfig();
+    config.setRequestArguments(requestParams);
+    Authentication authentication = new Authentication(serviceContext, stateDb, config);
+ 
+The general principle is that if you set the request parameter, scope in this case, using one of the two methods, the service will not try to create the value of the parameter automatically. If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you will notice that scope parameter value was never set there by the user. If the same parameter is set both by getRequestParameters(requestParams) argument and ServiceConfig in the initialization, the parameter in ServiceConfig will have the precedence.
  
 
 # Services and the parameters
