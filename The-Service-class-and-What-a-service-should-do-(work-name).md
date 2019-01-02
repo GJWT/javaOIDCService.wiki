@@ -1,5 +1,14 @@
 # Services
-Generic about the services. Describe here also the pattern on how to use service and refer to 'conversation' page on a more complete example. Also refer to ServiceContext documentation as it directs a lot how services behave. Maybe there should be some notes per service about the most relevant Service context features related to the service, as like how access token service chooses the client auth method.
+There are seven OIDC services available in the library. Each of the service is a tool to access a single OIDC endpoint or a service.
+
+* Webfinger - https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery
+* ProviderInfoDiscovery - https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig
+* Registration - https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration
+* Authentication - https://openid.net/specs/openid-connect-core-1_0.html#Authentication
+* AccessToken - https://openid.net/specs/openid-connect-core-1_0.html#TokenEndpoint
+* RefreshAccessToken - https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken
+* UserInfo - https://openid.net/specs/openid-connect-core-1_0.html#UserInfo
+
 
 # Services and the parameters
 Now we list all services and the relevant parameters to operate with them. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for examples.
