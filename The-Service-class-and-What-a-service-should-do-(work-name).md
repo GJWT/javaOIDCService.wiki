@@ -1,13 +1,13 @@
 # Services
 There are seven OIDC services available in the library. Each of the service is a tool to access a single OIDC endpoint or a service.
 
-* Webfinger - https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery
-* ProviderInfoDiscovery - https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig
-* Registration - https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration
-* Authentication - https://openid.net/specs/openid-connect-core-1_0.html#Authentication
-* AccessToken - https://openid.net/specs/openid-connect-core-1_0.html#TokenEndpoint
-* RefreshAccessToken - https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken
-* UserInfo - https://openid.net/specs/openid-connect-core-1_0.html#UserInfo
+* [Webfinger](https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery) 
+* [ProviderInfoDiscovery](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig)
+* [Registration](https://openid.net/specs/openid-connect-registration-1_0.html#ClientRegistration)
+* [Authentication](https://openid.net/specs/openid-connect-core-1_0.html#Authentication)
+* [AccessToken](https://openid.net/specs/openid-connect-core-1_0.html#TokenEndpoint)
+* [RefreshAccessToken](https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken)
+* [UserInfo](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)
 
 
 # Services and the parameters
