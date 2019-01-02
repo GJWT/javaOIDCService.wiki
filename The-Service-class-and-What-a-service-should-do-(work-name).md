@@ -9,7 +9,24 @@ There are seven OIDC services available in the library. Each of the service is a
 * [RefreshAccessToken](https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken)
 * [UserInfo](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)
 
-The use parttern is fairly simple. The services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java) carrying the state of the services, each service accumulating the information carried. ServiceContext will mainly take care of itself, you do not have to worry about it too much. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) on how the interaction with OP ideally moves forward, leaving developer (only) the responsibility of making those actual HTTP calls and directing user to Authorization endpoint.
+The use parttern is fairly simple. The services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java) carrying the state of the services, each service accumulating the information carried. ServiceContext will mainly take care of itself, you do not have to worry about it too much. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) on how the interaction with OP ideally moves forward, leaving developer (only) the responsibility of making those actual HTTP calls and directing user to Authorization endpoint. 
+
+Now, all the services are independent of eachother, but they do write information to ServiceContext and also apply the information. On this page one thing that we document is how the services apply the information in ServiceContext. This information is for you so that you may adapt the library to your use cases.  
+
+Let's see the default use of a service, how it works. Let's take Registation service but remember, all the services follow this same pattern.
+
+First step, initialize the service, pass the ServiceContext to it. Call getRequestParameters
+
+    Registration registration = new Registration(serviceContext, null, null);
+    httpArguments = registration.getRequestParameters(null);
+
+Now, as a response you will get HttpArguments that you will use to make HTTP call to OP. The response of that is given back to service to parse it and to update the ServiceContext.
+
+    registration.updateServiceContext(registration.parseResponse(response));
+
+Now, it is fairly obvious that there has to be quite a lot of information already in the ServiceContext for previous to happen successfully, with no other arguments from the developer. Based on the information provided on this page you should be able to initialize Registration by yoursellf, without the help of ProviderInfoDiscovery for instance. For that you need more ways to to communicate with the service
+
+ 
 
 # Services and the parameters
 Now we list all services and the relevant parameters to operate with them. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for examples.
