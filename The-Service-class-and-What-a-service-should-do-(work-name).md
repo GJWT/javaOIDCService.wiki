@@ -10,7 +10,7 @@ There are seven OIDC services available in the library. Each of the service is a
 * [UserInfo](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)
 
 ## ServiceContext
-The use parttern is fairly simple. The services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java) carrying the state of the services, each service accumulating the information carried. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) on how the interaction with OP ideally moves forward, leaving developer (only) the responsibility of making those actual HTTP calls and directing user to Authorization endpoint. 
+The use pattern is fairly simple. The services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java) carrying the state of the services, each service accumulating the information carried. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) on how the interaction with OP ideally moves forward, leaving developer (only) the responsibility of making those actual HTTP calls and directing user to Authorization endpoint. 
 
 Now, all the services are independent of eachother, but they do write information to ServiceContext and also apply the information. On this page one thing that we document is how the services apply the information in ServiceContext. This information is for you so that you may adapt the library to your use cases.  
 
