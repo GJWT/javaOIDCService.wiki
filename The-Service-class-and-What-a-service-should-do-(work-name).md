@@ -48,13 +48,15 @@ If you looked already at the [full conversation](https://github.com/GJWT/javaOID
 ## Pre and Post Constructor Arguments
 The services read directives also from Post and Pre Constructor arguments. Each service will list on this page which of the arguments are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
 
+Here we use Post Constructor argument 'request_method' to instruct Authentication service to create a request object by value.
+
     Authentication authentication = new Authentication(serviceContext, stateDb, null);
     Map<String, Object> postConstructorArgs = new HashMap<String, Object>(); 
     postConstructorArgs.put("request_method", "request");
     accessToken.setPostConstructorArgs(postConstructorArgs);
     httpArguments = authentication.getRequestParameters(null);
 
-Here we use Post Constructor argument 'request_method' to instruct Authentication service to create a request object by value. As with request paramters, we are also able to use ServiceConfig to perform the same operation:
+As with request paramters, we are also able to use ServiceConfig to perform the same operation:
  
     ServiceConfig config = new ServiceConfig();
     config.getPostConstructorArgs.put("request_method", "request");
