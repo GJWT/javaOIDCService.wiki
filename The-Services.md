@@ -14,7 +14,7 @@ The services are linked together by [ServiceContext](https://github.com/GJWT/jav
 
 Eventhough all the services are independent of eachother, they do rely on information provided by ServiceContext usually stored there by other services. On this page among other things we document how the services apply the ServiceContext. This will help you to adapt the library to your use cases.  
 
-The use pattern of a service is fairly simple. Let's see the default use of a service, how it works. Let's take Registation service but remember, all the services follow this same pattern.
+The use pattern of a service is fairly simple. Let's see the default use of a service, how it works. Let's take Registation service, but please note, all the services follow this same pattern.
 
 First step, initialize the service, pass the ServiceContext instance to it. Call getRequestParameters
 
