@@ -56,7 +56,7 @@ Here we use Post Constructor argument 'request_method' to instruct Authenticatio
     accessToken.setPostConstructorArgs(postConstructorArgs);
     httpArguments = authentication.getRequestParameters(null);
 
-As with request paramters, we are also able to use ServiceConfig to perform the same operation:
+As with request parameters, we are also able to use ServiceConfig to perform the same operation:
  
     ServiceConfig config = new ServiceConfig();
     config.getPostConstructorArgs.put("request_method", "request");
