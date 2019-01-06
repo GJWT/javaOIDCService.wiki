@@ -28,7 +28,7 @@ Now, as a response you will get HttpArguments that you will use to make HTTP cal
 .. and you are done. ServiceContext instance contains now information like client_id and client_secret. It is fairly obvious that there has to be quite a lot of information already in the ServiceContext instance for getRequestParameters to form correct request, with no other arguments from the developer. The trick here is to leave the responsibility of updating the ServiceContext instance to services. The [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) example shows with how minimal configuration  library adopter may perform the full flow. However, based on the information provided on this page, you should be able to initialize Registration - or any other service - even by yourself from scratch, and run it without relying to other services. 
 
 ## Request Parameters
-You may add Request Parameters to the request the service creates. This may be done by to ways, either passing them directly in getRequestParameters call
+You may add new request parameters or override the parameters service would automatically create. This may be done by to ways, either passing them directly in getRequestParameters call
 
     Map<String, Object> requestParams = new HashMap<>();
     requestParams.put("scope", "openid email");
