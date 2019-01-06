@@ -97,7 +97,7 @@ The only input required by the service is 'resource' parameter. Webfinger host i
 Obtaining OpenID Provider Configuration Information is decribed in https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig. The service will obtain and validate the information. The validated information is stored to ServiceContext. 
 
 ### ServiceContext
-This is propably the most simple service to use. The service expects that ServiceContext contains OP Issuer identifier. That is all the input it needs.
+The service expects that ServiceContext contains OP Issuer identifier. That is all the input it needs.
 
 ## Registration Service
 
