@@ -34,19 +34,35 @@ You may add Request Parameters to the request the service creates. This may be d
     requestParams.put("scope", "openid email");
     authentication.getRequestParameters(requestParams);
 
-or already with the help of the ServiceConfiguration as you instantiate the Service.
+or already with the help of the [ServiceConfig](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceConfig.java) as you instantiate the Service.
 
     ServiceConfig config = new ServiceConfig();
+    Map<String, Object> requestParams = new HashMap<>();
+    requestParams.put("scope", "openid email");
     config.setRequestArguments(requestParams);
     Authentication authentication = new Authentication(serviceContext, stateDb, config);
+    httpArguments = authentication.getRequestParameters(null);
  
-If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you noticed that scope parameter value was never set there by the user. That is because the service makes sure the scope parameter always has atleast value 'openid'. The general principle is that if you set the request parameter using one of the two mentionedmethods, the service will not try to create the value of the parameter automatically. Now, if the same parameter is set both by getRequestParameters(requestParams) argument and ServiceConfig in the initialization, the parameter in ServiceConfig will have the precedence.
+If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you noticed that scope parameter value was never set there by the user. That is because the service makes sure the scope parameter always has atleast value 'openid'. The general principle is that if you set the request parameter using one of the two mentioned methods, the service will not try to create the value of the parameter automatically. Now, if the same parameter is set both by getRequestParameters(requestParams) argument and ServiceConfig in the initialization, the parameter in ServiceConfig will have the precedence.
 
-### Pre and Post Constructor Parameters
-The services read directives also from Post and Pre Constructor parameters. Each service will list on this page which of the parameters are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
+## Pre and Post Constructor Arguments
+The services read directives also from Post and Pre Constructor arguments. Each service will list on this page which of the arguments are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
 
-Examples..
+   Authentication authentication = new Authentication(serviceContext, stateDb, null);
+   Map<String, Object> postConstructorArgs = new HashMap<String, Object>(); 
+   postConstructorArgs.put("request_method", "request");
+   accessToken.setPostConstructorArgs(postConstructorArgs);
+   httpArguments = authentication.getRequestParameters(null);
+
+Here we use Post Constructor argument 'request_method' to instruct Authentication service to create a request object by value. As with request paramters, we are also able to use ServiceConfig to perform the same operation:
  
+    ServiceConfig config = new ServiceConfig();
+    config.getPostConstructorArgs.put("request_method", "request");
+    Authentication authentication = new Authentication(serviceContext, stateDb, config);
+    httpArguments = authentication.getRequestParameters(null);
+
+## ServiceConfig initialization from JSON
+
 
 # Services and the parameters
 Now we list all services and the relevant parameters to operate with them. 
