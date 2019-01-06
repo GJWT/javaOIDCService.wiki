@@ -39,11 +39,11 @@ or already with the help of the [ServiceConfig](https://github.com/GJWT/javaOIDC
     ServiceConfig config = new ServiceConfig();
     Map<String, Object> requestParams = new HashMap<>();
     requestParams.put("scope", "openid email");
-    config.setRequestArguments(requestParams);
+    config.setRequestParameters(requestParams);
     Authentication authentication = new Authentication(serviceContext, stateDb, config);
     httpArguments = authentication.getRequestParameters(null);
  
-If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you noticed that scope parameter value was never set there by the user. That is because the service makes sure the scope parameter always has atleast value 'openid'. The general principle is that if you set the request parameter using one of the two mentioned methods, the service will not try to create the value of the parameter automatically. Furthermore, if the same parameter is set with both methods, the parameter in serviceConfig.getRequestArguments() will have the precedence over parameter set by getRequestParameters(requestParams).
+If you looked already at the [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) you noticed that scope parameter value was never set there by the user. That is because the service makes sure the scope parameter always has atleast value 'openid'. The general principle is that if you set the request parameter using one of the two mentioned methods, the service will not try to create the value of the parameter automatically. Furthermore, if the same parameter is set with both methods, the parameter in serviceConfig.getRequestParameters() will have the precedence over parameter set by getRequestParameters(requestParams).
 
 ## Pre and Post Constructor Arguments
 The services read directives also from Post and Pre Constructor arguments. Each service will list on this page which of the arguments are supported. The parameters are set by setPreConstructorArgs and setPostConstructorArgs calls.
