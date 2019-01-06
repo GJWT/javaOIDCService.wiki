@@ -16,7 +16,7 @@ Eventhough all the services are independent of eachother, they do rely on inform
 
 Let's see the default use of a service, how it works. Let's take Registation service but remember, all the services follow this same pattern.
 
-First step, initialize the service, pass the ServiceContext to it. Call getRequestParameters
+First step, initialize the service, pass the ServiceContext instance to it. Call getRequestParameters
 
     Registration registration = new Registration(serviceContext, null, null);
     httpArguments = registration.getRequestParameters(null);
@@ -25,7 +25,7 @@ Now, as a response you will get HttpArguments that you will use to make HTTP cal
 
     registration.updateServiceContext(registration.parseResponse(response));
 
-.. and you are done. ServiceContext contains now information like client_id and client_secret. Now, it is fairly obvious that there has to be quite a lot of information already in the ServiceContext for previous to happen successfully, with no other arguments from the developer. Based on the information provided on this page you should be able to initialize Registration even by yourself, without the help of ProviderInfoDiscovery for instance. There are 3 different structures and two ways to pass to pass those structures for you to configure the service.
+.. and you are done. ServiceContext instance contains now information like client_id and client_secret. Now, it is fairly obvious that there has to be quite a lot of information already in the ServiceContext instance for previous to happen successfully, with no other arguments from the developer. The trick here is to leave the responsibility of updating the ServiceContext instance to services. The [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) example shows how minimal it can be for library adopter at minimum. However, based on the information provided on this page, you should be able to initialize Registration even by yourself, without the help of ProviderInfoDiscovery for instance. There are 3 different structures and two ways to pass to pass those structures for you to configure the service.
 
 ## Request Parameters
 You may add Request Parameters to the request the service creates. This may be done by to ways, either passing them directly in getRequestParameters call
