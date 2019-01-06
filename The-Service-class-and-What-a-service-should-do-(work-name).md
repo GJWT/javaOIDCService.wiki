@@ -62,7 +62,17 @@ Here we use Post Constructor argument 'request_method' to instruct Authenticatio
     httpArguments = authentication.getRequestParameters(null);
 
 ## ServiceConfig initialization from JSON
+The power of ServiceConfig comes from it's ability to be deserialized from JSON. You are able to fully configure the behaviour of the service using JSON configuration files. The previous examples using ServiceConfig could have been also done in following way:  
 
+    ServiceConfig config = ServiceConfig.fromJson("configuration.json");
+
+parsing a file with contents:
+
+    {
+      "request_params":{"scope":"openid email"},
+      "post_construct":{"request_method":"request"}
+    }
+   
 
 # Services and the parameters
 Now we list all services and the relevant parameters to operate with them. 
