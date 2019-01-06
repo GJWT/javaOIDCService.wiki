@@ -152,7 +152,7 @@ Following parameters may usually be left out of request parameter map as they ha
 * **state**: If not set as request parameter the value is created automatically.
 * **redirect_uri**: If not set as request parameter the value is located from ServiceContext. If ServiceContext has no ServiceContext.getCallBack() per response mode / response type callback map defined, we pick first generally listed redirect uri from ServiceContext.getRedirectUris(). If there is per response mode / response type callback map available we apply it in following order. 1) If response_mode is form_post, we use redirect uri value mapped for it if it exists. 2) If response_type is code, we use redirect uri value mapped for it if it exists. 3) For other response types we use redirect uri value mapped for response_type implicit if it exists. This evaluation may end in not setting redirect_uri value as the value cannot just be created and thus leading to error as it is also a mandatory parameter.
 * **response_type**: If not set as request parameter the value is located from ServiceContext.getBehavior() as the first item in array claim 'response_types'. 
-* **scope**: If not set as request parameter value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
+* **scope**: If not set as request parameter value of 'openid' is used. If scope request parameter exists and does not contain value 'openid', it is appended there.
 * **nonce**: If not set as request parameter the value is created automatically.
 
 ### Post Constructor Parameters
@@ -209,7 +209,7 @@ The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims abo
 
 ### Request Parameters
 
-* **access_token**: If not set as request argument the value is located from state database. In the latter case, the post constructor argument 'state' must be set.
+* **access_token**: If not set as request parameter the value is located from state database. In the latter case, the post constructor argument 'state' must be set.
 
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
