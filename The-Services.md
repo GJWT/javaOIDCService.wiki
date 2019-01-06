@@ -107,37 +107,37 @@ Registration service register client dynamically as described in https://openid.
 ### Request Parameters
 Following parameters may be left out of request parameter map as they have alternate sources:
 
-* **redirect_uris**: If not set as request argument, the value is located from in ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getCallBack() or from ServiceContext.getRedirectUris() giving precedence to getCallBack().
-* **response_types**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **redirect_uris**: If not set as request parameter, the value is located from in ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getCallBack() or from ServiceContext.getRedirectUris() giving precedence to getCallBack().
+* **response_types**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
 * **grant_types**: Value set automatically based on response_type value.
-* **application_type**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **contacts**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **client_name**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **logo_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **client_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **policy_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **tos_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **jwks**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **jwks_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **sector_identifier_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **subject_type**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **id_token_signed_response_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **id_token_encrypted_response_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **id_token_encrypted_response_enc**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **userinfo_signed_response_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **userinfo_encrypted_response_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **userinfo_encrypted_response_enc**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **request_object_signing_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **request_object_encryption_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **request_object_encryption_enc**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **token_endpoint_auth_method**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **token_endpoint_auth_signing_alg**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **default_max_age**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **require_auth_time**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **default_acr_values**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **initiate_login_uri**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **request_uris**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
-* **post_logout_redirect_uris**: If not set as request argument, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getPostLogoutRedirectUris()
+* **application_type**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **contacts**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **client_name**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **logo_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **client_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **policy_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **tos_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **jwks**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **jwks_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **sector_identifier_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **subject_type**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **id_token_signed_response_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **id_token_encrypted_response_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **id_token_encrypted_response_enc**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **userinfo_signed_response_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **userinfo_encrypted_response_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **userinfo_encrypted_response_enc**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **request_object_signing_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **request_object_encryption_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **request_object_encryption_enc**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **token_endpoint_auth_method**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **token_endpoint_auth_signing_alg**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **default_max_age**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **require_auth_time**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **default_acr_values**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **initiate_login_uri**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **request_uris**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior().
+* **post_logout_redirect_uris**: If not set as request parameter, the value is located from ServiceContext.getBehavior() or from ServiceContext.getClientPreferences() giving precedence to getBehavior(). If value still does not exist it is located from ServiceContext.getPostLogoutRedirectUris()
 * **request_uris**: Generated automatically if required by OP configuration i.e. require_request_uri_registration is true.
 
 ## Authentication Service
@@ -148,12 +148,12 @@ The Authorization Endpoint performs Authentication of the End-User as decribed i
 ### Request Parameters
 Following parameters may usually be left out of request parameter map as they have also alternate sources:
 
-* **client_id**: If not set as request argument the value is located from ServiceContext.  
-* **state**: If not set as request argument the value is created automatically.
-* **redirect_uri**: If not set as request argument the value is located from ServiceContext. If ServiceContext has no ServiceContext.getCallBack() per response mode / response type callback map defined, we pick first generally listed redirect uri from ServiceContext.getRedirectUris(). If there is per response mode / response type callback map available we apply it in following order. 1) If response_mode is form_post, we use redirect uri value mapped for it if it exists. 2) If response_type is code, we use redirect uri value mapped for it if it exists. 3) For other response types we use redirect uri value mapped for response_type implicit if it exists. This evaluation may end in not setting redirect_uri value as the value cannot just be created and thus leading to error as it is also a mandatory parameter.
-* **response_type**: If not set as request argument the value is located from ServiceContext.getBehavior() as the first item in array claim 'response_types'. 
-* **scope**: If not set as request argument value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
-* **nonce**: If not set as request argument the value is created automatically.
+* **client_id**: If not set as request parameter the value is located from ServiceContext.  
+* **state**: If not set as request parameter the value is created automatically.
+* **redirect_uri**: If not set as request parameter the value is located from ServiceContext. If ServiceContext has no ServiceContext.getCallBack() per response mode / response type callback map defined, we pick first generally listed redirect uri from ServiceContext.getRedirectUris(). If there is per response mode / response type callback map available we apply it in following order. 1) If response_mode is form_post, we use redirect uri value mapped for it if it exists. 2) If response_type is code, we use redirect uri value mapped for it if it exists. 3) For other response types we use redirect uri value mapped for response_type implicit if it exists. This evaluation may end in not setting redirect_uri value as the value cannot just be created and thus leading to error as it is also a mandatory parameter.
+* **response_type**: If not set as request parameter the value is located from ServiceContext.getBehavior() as the first item in array claim 'response_types'. 
+* **scope**: If not set as request parameter value of 'openid' is used. If scope request argument exists and does not contain value 'openid', it is appended there.
+* **nonce**: If not set as request parameter the value is created automatically.
 
 ### Post Constructor Parameters
 The initial formed request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
@@ -174,10 +174,10 @@ To obtain an Access Token, an ID Token, and optionally a Refresh Token, the RP s
 ### Request Parameters
 As with other services request parameters may be set as an argument to getRequestParameters in Map<String, Object> request parameter map. The service however gives precedence to values located from state database and common use cases do not require user to set any request parameters.
 
-* **grant_type**: Precence given to value located from state database.
-* **code**: Precence given to value located from state database. 
-* **redirect_uri**: Precence given to value located from state database. 
-* **client_id**: Precence given to value located from state database. 
+* **grant_type**: Precedence given to value located from state database.
+* **code**: Precedence given to value located from state database. 
+* **redirect_uri**: Precedence given to value located from state database. 
+* **client_id**: Precedence given to value located from state database. 
 
 ### Post Constructor Parameters
 The forming of request may be further adjusted with post constructor directives set with map implemeted by all services,  Map<String, Object> getPostConstructorArgs().
