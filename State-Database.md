@@ -9,7 +9,7 @@ When running the core service in sequence, to authenticate the user and to fetch
 # Items
 Items stored to State Database per state are
 
-* [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest)
+* [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest) 
 * [Authentication Response](https://openid.net/specs/openid-connect-core-1_0.html#AuthResponse)
 * [Token Response](https://openid.net/specs/openid-connect-core-1_0.html#TokenResponse)
 * [Refresh Request](https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken)
