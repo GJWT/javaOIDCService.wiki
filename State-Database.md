@@ -1,0 +1,5 @@
+# Purpose
+As explained, the services are linked together by [ServiceContext](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/base/ServiceContext.java), each service accumulating the information carried. The core services (Authentication, AccessToken, RefreshAccessToken, UserInfo) however require also State Database for storing parts of the message transaction and results. The name of the database comes from the oauth2 state parameter as it is used as the key to access the database. 
+
+When running the services in sequence Authentication, AccessToken, UserInfo (RefreshAccessToken) the same instance of State Database needs to be shared by the services. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for an example. This makes it possible for instance for UserInfo service to pick access token from token response.  
+
