@@ -3,3 +3,13 @@ As explained in the Services section, the services are linked together by [Servi
 
 When running the services in sequence Authentication, AccessToken, UserInfo (RefreshAccessToken) the same instance of State Database needs to be shared by the services. See [full conversation](https://github.com/GJWT/javaOIDCService/wiki/A-conversation) for an example. This makes it possible for instance for UserInfo service to pick access token from token response.  
 
+# Items
+Items stored to State Database per state are
+
+* [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest)
+* [Authentication Response](https://openid.net/specs/openid-connect-core-1_0.html#AuthResponse)
+* [Token Response](https://openid.net/specs/openid-connect-core-1_0.html#TokenResponse)
+* [Refresh Request](https://openid.net/specs/openid-connect-core-1_0.html#RefreshingAccessToken)
+* [Refresh Response](https://openid.net/specs/openid-connect-core-1_0.html#RefreshTokenResponse)
+* [UserInfo Response](https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse)
+* [ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)
