@@ -15,4 +15,4 @@ Items stored to State Database per state are
 * [ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)
 
 # State interface 
-The Service project implements a default in memory version of the State Database. Should you have a need to replace with something else, for instance to have the information in memcache for instance you may implement your own State Database. The expected interface for the implementation is [State](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/data/State.java)
+The Service project implements a default in memory version of the State Database. If you have a need to replace with something else, for instance to have the information in memcache for instance you may implement your own State Database. The expected interface for the implementation is [State](https://github.com/GJWT/javaOIDCService/blob/develop/src/main/java/org/oidc/service/data/State.java)
