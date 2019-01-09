@@ -11,7 +11,7 @@ Which is where information common to more then one service is kept. Initally all
     ServiceContext serviceContext = new ServiceContext();
     context.setRedirectUris(Arrays.asList("https://your.rp.example.com/example/callback"));
 
-## State Database instance
+## [State Database](https://github.com/GJWT/javaOIDCService/wiki/State-Database) instance
 For this example we have an in-memory data store. 
 
     State stateDb=new InMemoryStateImpl();
